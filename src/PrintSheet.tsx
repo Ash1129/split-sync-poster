@@ -1,6 +1,6 @@
 import { DiagramSipoc, DiagramVoc } from './components/Diagrams';
 import { Splint } from './components/Splint';
-import { doeFindings } from './scenes/Doe';
+import { doeFindings, doeRemark } from './scenes/Doe';
 import { type Results, TEAM, asset, fix, meanOf, usd, usdSigned, word } from './data';
 
 /** One landscape page (17 x 11 in) for the Canvas PDF. Hidden on screen, shown by the print stylesheet. */
@@ -113,9 +113,9 @@ export default function PrintSheet({ data }: { data: Results }) {
         <section style={{ ...sec, flex: 1, minWidth: 0, gap: 7, overflow: 'hidden' }}>
           <h2 style={h2}><span style={n}>5</span> Discussion: print or buy?</h2>
           <span style={{ fontSize: 13, color: 'var(--fg-2)' }}>Cost per 100 patients</span>
-          <div style={{ height: 128, flex: 'none', display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end', borderBottom: '1px solid var(--fg-3)' }}>
+          <div style={{ height: 112, flex: 'none', display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end', borderBottom: '1px solid var(--fg-3)' }}>
             {[[c.per100.print_expected_usd, 'var(--accent)'], [c.per100.buy_usd, 'var(--gray)']].map(([val, bg]) => (
-              <div key={String(bg)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{usd(val as number, 2)}</span><span style={{ display: 'block', width: 64, height: ((val as number) / barMax) * 100, background: bg as string }} /></div>
+              <div key={String(bg)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{usd(val as number, 2)}</span><span style={{ display: 'block', width: 64, height: ((val as number) / barMax) * 86, background: bg as string }} /></div>
             ))}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-around', fontSize: 13 }}><span>Print first</span><span>Buy for all</span></div>
@@ -129,7 +129,7 @@ export default function PrintSheet({ data }: { data: Results }) {
               <span style={{ fontWeight: 600 }}>Design experiment: {data.doe.settings.length - 1} designs and a center point, {data.doe.n_testers} testers</span>
               <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>Factors: {data.doe.factors.map((f) => `${f.label.toLowerCase()} (${f.low} or ${f.high} ${f.unit})`).join(', ')}. {data.doe.n_failed} of {data.doe.n_runs} fittings failed.</span>
               {doeFindings(data.doe).map((t) => <span key={t} style={{ fontSize: 12 }}>{t}</span>)}
-              <span style={{ fontSize: 11, color: 'var(--fg-3)' }}>Effects are for designs that survived. Different testers than the benchmark.</span>
+              <span style={{ fontSize: 11, color: 'var(--fg-3)' }}>Effects are for designs that survived. Different testers than the benchmark.{doeRemark(data.doe)}</span>
             </> : <>
               <span style={{ fontWeight: 600 }}>Next: factorial experiment, four factors</span>
               <span style={{ fontSize: 12, color: 'var(--fg-3)' }}>Planned. No results yet.</span>

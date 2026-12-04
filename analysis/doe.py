@@ -35,13 +35,16 @@ def _cp(k: int, n: int) -> tuple[float, float]:
 
 def load(path: Path, sheet: str) -> pd.DataFrame:
     ws = openpyxl.load_workbook(path, data_only=True)[sheet]
-    head = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
+    head = [str(c.value).strip() if c.value is not None else f"_extra{i}" for i, c in enumerate(ws[1])]
     rows = []
     for r in ws.iter_rows(min_row=2, values_only=True):
         if r[0] is None:
             continue
         rows.append(dict(zip(head, r)))
     df = pd.DataFrame(rows)
+    # Free-text remarks typed in unnamed columns (for example the print material for one tester).
+    extra = [c for c in df.columns if c.startswith("_extra")]
+    df.attrs["remarks"] = [str(v).strip() for c in extra for v in df[c].dropna()]
     df["tester"] = df["Tester_ID"].astype(int)
     df["setting"] = df["DOE setting"].map(lambda v: "C" if str(v).strip().lower() == "center" else str(int(v)))
     df["failed"] = df["Notes"].fillna("").astype(str).str.strip().str.lower().isin(["failed", "failure"])
@@ -85,7 +88,7 @@ def analyse(path: Path, sheet: str = "DOE") -> dict:
         }
 
     # Mass was weighed once per setting (tester 1 rows). No block term.
-    mass = df[df["mass_mg"].notna()].copy()
+    mass = df[df["mass_mg"].notna()].drop_duplicates("setting").copy()
     mass["mass_g"] = mass["mass_mg"] / 1000
     mm = smf.ols(f"mass_g ~ {rhs}", data=mass).fit()
     mci = mm.conf_int()
@@ -130,6 +133,8 @@ def analyse(path: Path, sheet: str = "DOE") -> dict:
         "n_runs": int(len(df)), "n_failed": nf, "n_completed": int(len(df) - nf), "n_testers": int(df["tester"].nunique()),
         "factors": [{"key": f["key"], "label": f["label"], "unit": f["unit"], **levels[f["key"]]} for f in FACTORS],
         "effects": effects, "failure": failure, "settings": settings,
+        "remarks": df.attrs.get("remarks", []),
+        "failed_by_tester": [{"tester": int(t), "failed": int(g["failed"].sum()), "n": int(len(g))} for t, g in df.groupby("tester")],
     }
 
 

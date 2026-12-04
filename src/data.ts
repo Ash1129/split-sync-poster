@@ -32,6 +32,7 @@ export interface DoeSetting {
 export interface Doe {
   source: { workbook: string; sheet: string }; price_source?: { store: string; checked: string } | null; price_basis?: 'pack' | 'unit'; design: string;
   n_runs: number; n_failed: number; n_completed: number; n_testers: number;
+  remarks?: string[]; failed_by_tester?: { tester: number; failed: number; n: number }[];
   factors: { key: string; label: string; unit: string; low: number; high: number; center: number }[];
   effects: Record<DoeOutcome, { label: string; unit: string; better: 'lower' | 'higher'; n: number; factors: DoeEffect[] }>;
   failure: { factor: string; low: DoeLevel; high: DoeLevel; fisher_p: number; rate_diff: number }[];

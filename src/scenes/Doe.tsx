@@ -26,6 +26,15 @@ export function doeFindings(d: DoeData): string[] {
   return out;
 }
 
+/** Remarks typed in the workbook, with that tester's failure count when the remark names a tester ID. */
+export function doeRemark(d: DoeData): string {
+  return (d.remarks ?? []).map((r) => {
+    const id = Number(/ID\s*(\d+)/i.exec(r)?.[1]);
+    const t = d.failed_by_tester?.find((x) => x.tester === id);
+    return ` ${r.replace(/\.$/, '')}${t ? `; tester ${id} had ${t.failed} of ${t.n} fail` : ''}.`;
+  }).join('');
+}
+
 export default function Doe({ data, auto, reduced, onTouch }: SceneProps) {
   const d = data.doe;
   const [tab, setTab] = useState<Tab>('fail');
@@ -98,7 +107,7 @@ export default function Doe({ data, auto, reduced, onTouch }: SceneProps) {
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 {cur.runs.map((r) => (
-                  <span key={r.tester} title={`Tester ${r.tester}`} style={{ width: 34, height: 34, boxSizing: 'border-box', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 18px var(--font-display)', ...(r.failed ? { border: '2px dashed var(--fg-3)', color: 'var(--fg-3)' } : { background: 'var(--accent)', color: 'var(--accent-ink)' }) }}>{r.failed ? 'x' : ''}</span>
+                  <span key={r.tester} title={`Tester ${r.tester}`} style={{ width: 30, height: 30, flex: 'none', boxSizing: 'border-box', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 18px var(--font-display)', ...(r.failed ? { border: '2px dashed var(--fg-3)', color: 'var(--fg-3)' } : { background: 'var(--accent)', color: 'var(--accent-ink)' }) }}>{r.failed ? 'x' : ''}</span>
                 ))}
                 <span style={{ fontSize: 22, fontWeight: 500, color: cur.failed ? 'var(--fg)' : 'var(--fg-2)' }}>{cur.failed} of {cur.n} failed</span>
               </div>
@@ -167,7 +176,7 @@ export default function Doe({ data, auto, reduced, onTouch }: SceneProps) {
 
       <p style={{ position: 'absolute', left: 64, top: 880, width: 1792, margin: 0, fontSize: 22, lineHeight: 1.45, color: 'var(--fg-2)' }}>
         <b style={{ color: 'var(--accent)' }}>Found:</b> <span style={{ color: 'var(--fg)' }}>{doeFindings(d).join(' ')}</span><br />
-        <b style={{ color: 'var(--fg)' }}>Limits:</b> only designs that survived have measurements. New testers, so not comparable with the benchmark.
+        <b style={{ color: 'var(--fg)' }}>Limits:</b> only designs that survived have measurements. New testers, so not comparable with the benchmark.{doeRemark(d)}
       </p>
     </div>
   );
