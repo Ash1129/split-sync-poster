@@ -70,8 +70,8 @@ export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export interface SceneProps { data: Results; auto: boolean; reduced: boolean; light: boolean; onTouch: () => void }
 
 export const TEAM = [
-  { name: 'Abdullah Saleh Alnamlah', netid: 'asa293' },
-  { name: 'Ashwin Prajeeth', netid: 'ap2538' },
-  { name: 'Daoming Zhang', netid: 'dz395' },
-  { name: 'Spencer Witt', netid: 'smw374' },
+  { name: 'Abdullah Alnamlah', netid: 'ASA293' },
+  { name: 'Ashwin Prajeeth', netid: 'AP2538' },
+  { name: 'Daoming Zhang', netid: 'DZ395' },
+  { name: 'Spencer Witt', netid: 'SMW374' },
 ];

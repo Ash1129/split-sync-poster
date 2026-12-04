@@ -2,7 +2,7 @@
 
 Interactive Six Sigma poster for Split Sync, a 3D-printed finger splint benchmarked against five commercial splints. Static site: Vite, React, TypeScript, Framer Motion. Tuned for a 1920x1080 projector; it scales to fit any window.
 
-Team: Abdullah Saleh Alnamlah (asa293), Ashwin Prajeeth (ap2538), Daoming Zhang (dz395), Spencer Witt (smw374), Cornell.
+Team: Abdullah Alnamlah (ASA293), Ashwin Prajeeth (AP2538), Daoming Zhang (DZ395), Spencer Witt (SMW374), Cornell.
 
 ## Folders
 
