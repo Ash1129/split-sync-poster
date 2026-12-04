@@ -1,7 +1,7 @@
 // Everything on screen is driven by public/results.json, written by analysis/run_analysis.py.
 export type OutcomeKey = 'dip' | 'slip' | 'comfort' | 'mass';
 
-export interface SplintInfo { id: number; short: string; label: string; name: string; price_usd: number | null; ours: boolean; product?: string; pack_price_usd?: number; pack_count?: number; pack_note?: string }
+export interface SplintInfo { id: number; short: string; label: string; name: string; price_usd: number | null; ours: boolean; product?: string; unit_price_usd?: number; pack_price_usd?: number; pack_count?: number; pack_note?: string }
 export interface MeanRow { splint: number; mean: number; se: number; ci_low: number; ci_high: number; sd: number; n: number; values: number[] }
 export interface Contrast { splint: number; estimate: number; se: number; ci_low: number; ci_high: number; t: number; p: number; p_bonferroni: number }
 export interface Outcome {
@@ -13,7 +13,7 @@ export interface Observation { splint: number; tester: number; dip: number; slip
 export interface Cost {
   inputs: { filament_usd: number; labor_min: number; wage_usd_per_hr: number; overhead_usd: number; commercial_pack_usd: number; commercial_pack_count: number; attended_print_min: number };
   screen: { comfort_min: number; dip_max_deg: number; slip_max_mm: number };
-  comparator: { splint: number; label: string; product: string; pack_price_usd: number; pack_count: number; pack_note?: string | null } | null;
+  comparator: { basis: 'pack' | 'unit'; splint: number; label: string; product: string; pack_price_usd: number; pack_count: number; pack_note?: string | null } | null;
   breakeven_store_price_usd: number | null;
   paper_scenario?: { store: string; labor_min: number; printed_unit_usd: number; bought_unit_usd: number; saving_usd: number };
   printed_unit_usd: number; bought_unit_usd: number; attended_print_unit_usd: number;
@@ -30,7 +30,7 @@ export interface DoeSetting {
   [factor: string]: unknown;
 }
 export interface Doe {
-  source: { workbook: string; sheet: string }; price_source?: { store: string; checked: string } | null; design: string;
+  source: { workbook: string; sheet: string }; price_source?: { store: string; checked: string } | null; price_basis?: 'pack' | 'unit'; design: string;
   n_runs: number; n_failed: number; n_completed: number; n_testers: number;
   factors: { key: string; label: string; unit: string; low: number; high: number; center: number }[];
   effects: Record<DoeOutcome, { label: string; unit: string; better: 'lower' | 'higher'; n: number; factors: DoeEffect[] }>;
@@ -40,7 +40,7 @@ export interface Doe {
 export interface Mark { x: number; y: number }
 export interface Results {
   n_observations: number; testers: number[]; reference_splint: number; n_comparisons: number;
-  source: { workbook: string; sheet: string }; price_source?: { store: string; checked: string } | null;
+  source: { workbook: string; sheet: string }; price_source?: { store: string; checked: string } | null; price_basis?: 'pack' | 'unit';
   splints: SplintInfo[]; observations: Observation[];
   outcomes: Record<OutcomeKey, Outcome>; cost: Cost; doe?: Doe;
   figures: {

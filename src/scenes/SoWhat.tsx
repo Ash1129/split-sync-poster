@@ -27,6 +27,9 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
   const c = data.cost;
   const base = { pass: c.pass.rate * 100, labor: c.inputs.labor_min, wage: c.inputs.wage_usd_per_hr, price: c.bought_unit_usd };
   const [v, setV] = useState(base);
+  const [basis, setBasis] = useState<'pack' | 'unit'>(c.comparator?.basis ?? 'unit');
+  const [cmp, setCmp] = useState(c.comparator?.splint ?? 0);
+  const priceOf = (s: { pack_price_usd?: number; pack_count?: number }, b: 'pack' | 'unit') => (b === 'pack' ? s.pack_price_usd ?? 0 : (s.pack_price_usd ?? 0) / (s.pack_count ?? 1));
   const st = useRef({ hold: 0, phase: 0, auto });
   st.current.auto = auto;
 
@@ -43,7 +46,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
   }, [reduced]);
 
   const set = (k: keyof typeof base) => (x: number) => { st.current.hold = Date.now(); onTouch(); setV((p) => ({ ...p, [k]: x })); };
-  const reset = () => { st.current.hold = Date.now(); st.current.phase = 0; onTouch(); setV(base); };
+  const reset = () => { st.current.hold = Date.now(); st.current.phase = 0; onTouch(); setV(base); setBasis(c.comparator?.basis ?? 'unit'); setCmp(c.comparator?.splint ?? 0); };
 
   // Same model as analysis/run_analysis.py: everyone gets a print, anyone failing the screen also gets a purchased splint.
   const each = c.inputs.filament_usd + (v.labor / 60) * v.wage + c.inputs.overhead_usd;
@@ -78,13 +81,20 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
     <div className="scene">
       <div className="eyebrow" style={{ position: 'absolute', left: 64, top: 30 }}>Discussion</div>
       <h2 className="h2" style={{ position: 'absolute', left: 64, top: 56, fontSize: 72 }}>Print or buy?</h2>
-      <div role="group" aria-label="Store splint to compare with" style={{ position: 'absolute', right: 64, top: 92, display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 18, color: 'var(--fg-2)', marginRight: 6 }}>Buy instead:</span>
-        {data.splints.filter((s) => !s.ours && s.price_usd != null).map((s) => {
-          const unit = (s.pack_price_usd ?? 0) / (s.pack_count ?? 1);
-          const on = Math.abs(v.price - unit) < 0.005;
-          return <button key={s.id} className="ss-chip" aria-pressed={on} onClick={() => set('price')(unit)} style={{ height: 52, padding: '0 16px', borderRadius: 12, border: `2px solid ${on ? 'var(--fg)' : 'var(--line)'}`, background: on ? 'var(--bg-3)' : 'transparent', color: on ? 'var(--fg)' : 'var(--fg-2)', font: '500 18px var(--font-body)', cursor: 'pointer' }}>{s.label} {usd(unit, 2)}</button>;
-        })}
+      <div style={{ position: 'absolute', right: 64, top: 92, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div role="group" aria-label="Price basis" style={{ display: 'flex', marginRight: 14, borderRadius: 12, border: '2px solid var(--line)', overflow: 'hidden' }}>
+          {(['pack', 'unit'] as const).map((b) => (
+            <button key={b} aria-pressed={basis === b} onClick={() => { setBasis(b); const s = data.splints.find((x) => x.id === cmp); if (s) set('price')(priceOf(s, b)); }}
+              style={{ height: 48, padding: '0 14px', border: 0, background: basis === b ? 'var(--bg-3)' : 'transparent', color: basis === b ? 'var(--fg)' : 'var(--fg-2)', font: '500 17px var(--font-body)', cursor: 'pointer' }}>{b === 'pack' ? 'Per patient' : 'Per splint'}</button>
+          ))}
+        </div>
+        <div role="group" aria-label="Store splint to compare with" style={{ display: 'flex', gap: 8 }}>
+          {data.splints.filter((s) => !s.ours && s.pack_price_usd != null).map((s) => {
+            const pr = priceOf(s, basis);
+            const on = cmp === s.id && Math.abs(v.price - pr) < 0.005;
+            return <button key={s.id} className="ss-chip" aria-pressed={on} onClick={() => { setCmp(s.id); set('price')(pr); }} style={{ height: 52, padding: '0 14px', borderRadius: 12, border: `2px solid ${on ? 'var(--fg)' : 'var(--line)'}`, background: on ? 'var(--bg-3)' : 'transparent', color: on ? 'var(--fg)' : 'var(--fg-2)', font: '500 17px var(--font-body)', cursor: 'pointer' }}>{s.label} {usd(pr, 2)}</button>;
+          })}
+        </div>
       </div>
       <button className="ss-btn" onClick={reset} disabled={atPaper} style={{ position: 'absolute', left: 384, top: 150, height: 40, padding: '0 18px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--bg-2)', color: atPaper ? 'var(--fg-3)' : 'var(--fg)', fontSize: 16, fontWeight: 500, cursor: atPaper ? 'default' : 'pointer' }}>Reset to measured</button>
 
@@ -93,7 +103,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
           <Dial id="ss-pass" label={`Print pass rate (measured ${c.pass.k} of ${c.pass.n})`} text={Math.round(v.pass) + '%'} frac={v.pass / 100} min={0} max={100} step={1} value={v.pass} onChange={set('pass')} />
           <Dial id="ss-labor" label="Labor per splint" text={v.labor + ' min'} frac={v.labor / c.inputs.attended_print_min} min={0} max={c.inputs.attended_print_min} step={0.5} value={v.labor} onChange={set('labor')} />
           <Dial id="ss-wage" label="Wage per hour" text={usd(v.wage, 2)} frac={(v.wage - 7.25) / (60 - 7.25)} min={7.25} max={60} step={0.01} value={v.wage} onChange={set('wage')} />
-          <Dial id="ss-price" label="Store price each" text={usd(v.price, 2)} frac={(v.price - 0.5) / 14.5} cool min={0.5} max={15} step={0.01} value={v.price} onChange={set('price')} />
+          <Dial id="ss-price" label={basis === 'pack' ? 'Store price per patient' : 'Store price each'} text={usd(v.price, 2)} frac={(v.price - 0.5) / 14.5} cool min={0.5} max={15} step={0.01} value={v.price} onChange={set('price')} />
         </div>
 
         <div style={{ width: 520, boxSizing: 'border-box', padding: '20px 32px 22px', borderRadius: 'var(--r-l)', background: 'var(--bg-2)', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -109,7 +119,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
               {stack(coins(buy100), 'var(--gray)', 'var(--gray-lo)', 'b')}
               <span className="num" style={{ fontSize: 56 }}>{usd(buy100)}</span>
               <span style={{ fontSize: 22, fontWeight: 500, color: 'var(--fg-2)' }}>Buy for all</span>
-              <span style={{ fontSize: 16, color: 'var(--fg-2)' }}>{usd(v.price, 2)} each</span>
+              <span style={{ fontSize: 16, color: 'var(--fg-2)' }}>{usd(v.price, 2)} {basis === 'pack' ? 'a pack' : 'each'}</span>
             </div>
           </div>
         </div>
@@ -151,7 +161,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
         <span style={{ marginLeft: 'auto', fontSize: 20, color: 'var(--fg-3)' }}>{data.doe ? 'Results on the next scene.' : 'Planned. No results yet.'}</span>
       </div>
       <p style={{ position: 'absolute', left: 64, top: 932, width: 1792, margin: 0, fontSize: 19, lineHeight: 1.4, color: 'var(--fg-2)' }}>
-        <b style={{ color: 'var(--fg)' }}>Method:</b> everyone gets a print; anyone failing the fit screen also gets a store splint. <b style={{ color: 'var(--fg)' }}>Limitations:</b> healthy testers, short wear, thresholds not clinically validated. {c.breakeven_store_price_usd != null && <>Printing first pays off only above {usd(c.breakeven_store_price_usd, 2)} per store splint.</>}
+        <b style={{ color: 'var(--fg)' }}>Method:</b> everyone gets a print; anyone failing the fit screen also buys a store {basis === 'pack' ? 'pack' : 'splint'}. <b style={{ color: 'var(--fg)' }}>Limitations:</b> healthy testers, short wear, thresholds not clinically validated. {c.breakeven_store_price_usd != null && <>Printing first pays off when the store purchase costs more than {usd(c.breakeven_store_price_usd, 2)}.</>}
       </p>
     </div>
   );

@@ -129,8 +129,10 @@ def cost_model(df: pd.DataFrame, paper: bool = False) -> dict:
     comp_id = c.get("comparator_splint")
     if not paper and comp_id and CFG["splints"][str(comp_id)].get("pack_price_usd"):
         s = CFG["splints"][str(comp_id)]
-        bought = s["pack_price_usd"] / s["pack_count"]
-        comparator = {"splint": comp_id, "label": s["label"], "product": s["product"], "pack_price_usd": s["pack_price_usd"], "pack_count": s["pack_count"], "pack_note": s.get("pack_note")}
+        # "pack": a patient buys one retail pack. "unit": pack price divided by splints in the pack.
+        basis = c.get("price_basis", "unit")
+        bought = s["pack_price_usd"] if basis == "pack" else s["pack_price_usd"] / s["pack_count"]
+        comparator = {"basis": basis, "splint": comp_id, "label": s["label"], "product": s["product"], "pack_price_usd": s["pack_price_usd"], "pack_count": s["pack_count"], "pack_note": s.get("pack_note")}
     attended = c["filament_usd"] + c["attended_print_min"] / 60 * c["wage_usd_per_hr"] + c["overhead_usd"]
 
     ours = df[df["splint"] == REF]
@@ -205,12 +207,13 @@ def main() -> None:
     cost["paper_scenario"] = {"store": "Oval-8 five-pack", "labor_min": CFG["cost"].get("paper_labor_min", CFG["cost"]["labor_min"]), "printed_unit_usd": paper["printed_unit_usd"], "bought_unit_usd": paper["bought_unit_usd"], **paper["per100"]}
     res["cost"] = cost
     res["price_source"] = CFG.get("price_source")
+    res["price_basis"] = CFG["cost"].get("price_basis", "unit")
     for s in res["splints"]:
         if s["ours"]:
             s["price_usd"] = round(cost["printed_unit_usd"], 2)
         elif s.get("pack_price_usd") and s.get("pack_count"):
-            # Unit price of a commercial splint: listed pack price divided by splints in the pack.
-            s["price_usd"] = round(s["pack_price_usd"] / s["pack_count"], 2)
+            s["unit_price_usd"] = round(s["pack_price_usd"] / s["pack_count"], 2)
+            s["price_usd"] = s["pack_price_usd"] if res["price_basis"] == "pack" else s["unit_price_usd"]
 
     doe_path = ROOT / CFG.get("doe_workbook", "")
     if CFG.get("doe_workbook") and doe_path.exists():

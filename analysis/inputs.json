@@ -77,7 +77,8 @@
     "commercial_pack_count": 5,
     "attended_print_min": 31,
     "comparator_splint": 2,
-    "paper_labor_min": 5
+    "paper_labor_min": 5,
+    "price_basis": "pack"
   },
   "screen": {
     "comfort_min": 3,
