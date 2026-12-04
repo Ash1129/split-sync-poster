@@ -36,7 +36,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
       const s = st.current;
       if (!s.auto || Date.now() - s.hold < 10000) return;
       s.phase += 0.05;
-      setV((p) => ({ ...p, pass: Math.round(base.pass + 25 * Math.sin(s.phase)), price: Math.round((base.price + 1.6 * Math.sin(s.phase * 0.6)) * 100) / 100 }));
+      setV((p) => ({ ...p, pass: Math.round(base.pass + 25 * Math.sin(s.phase)), price: Math.round((base.price * (1 + 0.5 * Math.sin(s.phase * 0.6))) * 100) / 100 }));
     }, 120);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -78,6 +78,14 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
     <div className="scene">
       <div className="eyebrow" style={{ position: 'absolute', left: 64, top: 30 }}>Discussion</div>
       <h2 className="h2" style={{ position: 'absolute', left: 64, top: 56, fontSize: 72 }}>Print or buy?</h2>
+      <div role="group" aria-label="Store splint to compare with" style={{ position: 'absolute', right: 64, top: 92, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span style={{ fontSize: 18, color: 'var(--fg-2)', marginRight: 6 }}>Buy instead:</span>
+        {data.splints.filter((s) => !s.ours && s.price_usd != null).map((s) => {
+          const unit = (s.pack_price_usd ?? 0) / (s.pack_count ?? 1);
+          const on = Math.abs(v.price - unit) < 0.005;
+          return <button key={s.id} className="ss-chip" aria-pressed={on} onClick={() => set('price')(unit)} style={{ height: 52, padding: '0 16px', borderRadius: 12, border: `2px solid ${on ? 'var(--fg)' : 'var(--line)'}`, background: on ? 'var(--bg-3)' : 'transparent', color: on ? 'var(--fg)' : 'var(--fg-2)', font: '500 18px var(--font-body)', cursor: 'pointer' }}>{s.label} {usd(unit, 2)}</button>;
+        })}
+      </div>
       <button className="ss-btn" onClick={reset} disabled={atPaper} style={{ position: 'absolute', left: 384, top: 150, height: 40, padding: '0 18px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--bg-2)', color: atPaper ? 'var(--fg-3)' : 'var(--fg)', fontSize: 16, fontWeight: 500, cursor: atPaper ? 'default' : 'pointer' }}>Reset to measured</button>
 
       <div style={{ position: 'absolute', left: 64, top: 196, width: 1792, height: 610, display: 'flex', gap: 32 }}>
@@ -85,7 +93,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
           <Dial id="ss-pass" label={`Print pass rate (measured ${c.pass.k} of ${c.pass.n})`} text={Math.round(v.pass) + '%'} frac={v.pass / 100} min={0} max={100} step={1} value={v.pass} onChange={set('pass')} />
           <Dial id="ss-labor" label="Labor per splint" text={v.labor + ' min'} frac={v.labor / c.inputs.attended_print_min} min={0} max={c.inputs.attended_print_min} step={0.5} value={v.labor} onChange={set('labor')} />
           <Dial id="ss-wage" label="Wage per hour" text={usd(v.wage, 2)} frac={(v.wage - 7.25) / (60 - 7.25)} min={7.25} max={60} step={0.01} value={v.wage} onChange={set('wage')} />
-          <Dial id="ss-price" label="Store price each" text={usd(v.price, 2)} frac={(v.price - 1) / 14} cool min={1} max={15} step={0.01} value={v.price} onChange={set('price')} />
+          <Dial id="ss-price" label="Store price each" text={usd(v.price, 2)} frac={(v.price - 0.5) / 14.5} cool min={0.5} max={15} step={0.01} value={v.price} onChange={set('price')} />
         </div>
 
         <div style={{ width: 520, boxSizing: 'border-box', padding: '20px 32px 22px', borderRadius: 'var(--r-l)', background: 'var(--bg-2)', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -108,8 +116,8 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
 
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 20 }}>
-            <span className="num" aria-live="polite" style={{ fontSize: 150, lineHeight: 0.9, letterSpacing: '-.04em', color: sav >= 0 ? 'var(--accent)' : 'var(--gray-hi)' }}><CountUp value={sav} format={(n) => usd(Math.round(n))} reduced={reduced} duration={0.35} /></span>
-            <span style={{ fontSize: 24, fontWeight: 500, lineHeight: 1.2 }}>saved per<br />100 patients</span>
+            <span className="num" aria-live="polite" style={{ fontSize: 150, lineHeight: 0.9, letterSpacing: '-.04em', color: sav >= 0 ? 'var(--accent)' : 'var(--gray-hi)' }}><CountUp value={Math.abs(sav)} format={(n) => usd(Math.round(n))} reduced={reduced} duration={0.35} /></span>
+            <span style={{ fontSize: 24, fontWeight: 500, lineHeight: 1.2 }}>{sav >= 0 ? 'saved per' : 'extra cost per'}<br />100 patients</span>
           </div>
           <div role="img" aria-label={`Savings of ${Math.round(sav)} dollars per 100 patients. 95 percent interval from ${Math.round(lo)} to ${Math.round(hi)} dollars.`} style={{ position: 'relative', width: BW, height: 112 }}>
             <div style={{ position: 'absolute', left: 0, top: 26, width: BW, height: 4, borderRadius: 2, background: 'var(--line)' }} />
@@ -143,7 +151,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
         <span style={{ marginLeft: 'auto', fontSize: 20, color: 'var(--fg-3)' }}>{data.doe ? 'Results on the next scene.' : 'Planned. No results yet.'}</span>
       </div>
       <p style={{ position: 'absolute', left: 64, top: 932, width: 1792, margin: 0, fontSize: 19, lineHeight: 1.4, color: 'var(--fg-2)' }}>
-        <b style={{ color: 'var(--fg)' }}>Method:</b> everyone gets a print; anyone failing the fit screen also gets a store splint. <b style={{ color: 'var(--fg)' }}>Limitations:</b> healthy testers, short wear, thresholds not clinically validated. A fully attended {c.inputs.attended_print_min}-minute print costs {usd(c.attended_print_unit_usd, 2)} per splint.
+        <b style={{ color: 'var(--fg)' }}>Method:</b> everyone gets a print; anyone failing the fit screen also gets a store splint. <b style={{ color: 'var(--fg)' }}>Limitations:</b> healthy testers, short wear, thresholds not clinically validated. {c.breakeven_store_price_usd != null && <>Printing first pays off only above {usd(c.breakeven_store_price_usd, 2)} per store splint.</>}
       </p>
     </div>
   );

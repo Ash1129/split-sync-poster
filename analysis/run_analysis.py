@@ -116,12 +116,21 @@ def _f(x):
     return None if np.isnan(x) else x
 
 
-def cost_model(df: pd.DataFrame) -> dict:
+def cost_model(df: pd.DataFrame, paper: bool = False) -> dict:
+    """paper=True prices the store splint as in the paper (Oval-8 five-pack) for validation.
+    Otherwise the store price is the comparator splint's Amazon unit price."""
     c = CFG["cost"]
     sc = CFG["screen"]
-    labor = c["labor_min"] / 60 * c["wage_usd_per_hr"]
+    labor_min = c.get("paper_labor_min", c["labor_min"]) if paper else c["labor_min"]
+    labor = labor_min / 60 * c["wage_usd_per_hr"]
     printed = c["filament_usd"] + labor + c["overhead_usd"]
     bought = c["commercial_pack_usd"] / c["commercial_pack_count"]
+    comparator = None
+    comp_id = c.get("comparator_splint")
+    if not paper and comp_id and CFG["splints"][str(comp_id)].get("pack_price_usd"):
+        s = CFG["splints"][str(comp_id)]
+        bought = s["pack_price_usd"] / s["pack_count"]
+        comparator = {"splint": comp_id, "label": s["label"], "product": s["product"], "pack_price_usd": s["pack_price_usd"], "pack_count": s["pack_count"], "pack_note": s.get("pack_note")}
     attended = c["filament_usd"] + c["attended_print_min"] / 60 * c["wage_usd_per_hr"] + c["overhead_usd"]
 
     ours = df[df["splint"] == REF]
@@ -143,7 +152,9 @@ def cost_model(df: pd.DataFrame) -> dict:
     p_draws = rng.beta(k + a0, n - k + a0, size=mc["draws"])
     s_draws = saving(p_draws)
     lo, hi = np.percentile(s_draws, [2.5, 97.5])
-    edges = np.arange(-250, 500 + 25, 25.0)
+    span = float(s_draws.max() - s_draws.min())
+    step = next((b for b in (1, 2, 5, 10, 25, 50, 100) if span / b <= 30), 100)
+    edges = np.arange(np.floor(s_draws.min() / step) * step, np.ceil(s_draws.max() / step) * step + step, float(step))
     counts, _ = np.histogram(s_draws, bins=edges)
     return {
         "inputs": c,
@@ -151,6 +162,8 @@ def cost_model(df: pd.DataFrame) -> dict:
             {"tester": int(t), "comfort": float(cf), "dip": float(d), "slip": float(sl), "pass": bool(ps)}
             for t, cf, d, sl, ps in zip(ours["tester"], ours["comfort"], ours["dip"], ours["slip"], passed)
         ]},
+        "comparator": comparator,
+        "breakeven_store_price_usd": printed / p_hat if p_hat > 0 else None,
         "printed_unit_usd": printed, "labor_usd": labor, "bought_unit_usd": bought,
         "attended_print_unit_usd": attended,
         "pass": {"k": k, "n": n, "rate": p_hat, "cp_low": cp_lo, "cp_high": cp_hi},
@@ -165,7 +178,7 @@ def cost_model(df: pd.DataFrame) -> dict:
             "mean_usd": float(s_draws.mean()), "median_usd": float(np.median(s_draws)),
             "ci_low_usd": float(lo), "ci_high_usd": float(hi),
             "prob_saving_positive": float((s_draws > 0).mean()),
-            "hist": {"edges": [float(e) for e in edges], "counts": [int(x) for x in counts]},
+            "hist": {"step": step, "edges": [float(e) for e in edges], "counts": [int(x) for x in counts]},
         },
         "_draws": s_draws,
     }
@@ -188,6 +201,8 @@ def main() -> None:
     }
     cost = cost_model(df)
     draws = cost.pop("_draws")
+    paper = cost_model(df, paper=True)
+    cost["paper_scenario"] = {"store": "Oval-8 five-pack", "labor_min": CFG["cost"].get("paper_labor_min", CFG["cost"]["labor_min"]), "printed_unit_usd": paper["printed_unit_usd"], "bought_unit_usd": paper["bought_unit_usd"], **paper["per100"]}
     res["cost"] = cost
     res["price_source"] = CFG.get("price_source")
     for s in res["splints"]:

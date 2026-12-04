@@ -70,12 +70,14 @@
   },
   "cost": {
     "filament_usd": 0.13,
-    "labor_min": 5,
+    "labor_min": 1,
     "wage_usd_per_hr": 21.97,
     "overhead_usd": 0.5,
     "commercial_pack_usd": 36.99,
     "commercial_pack_count": 5,
-    "attended_print_min": 31
+    "attended_print_min": 31,
+    "comparator_splint": 2,
+    "paper_labor_min": 5
   },
   "screen": {
     "comfort_min": 3,

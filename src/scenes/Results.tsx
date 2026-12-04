@@ -52,10 +52,10 @@ export function StatTiles({ data, reduced }: { data: Data; reduced: boolean }) {
       </div>
       <div style={tile}>
         <div style={top}>
-          <span className="num" style={big}><CountUp value={c.saving_usd} format={(v) => usd(v)} reduced={reduced} /></span>
+          <span className="num" style={{ ...big, ...(c.saving_usd < 0 ? { fontSize: 104, color: 'var(--fg)' } : {}) }}><CountUp value={c.saving_usd} format={(v) => usd(v)} reduced={reduced} /></span>
           <svg aria-hidden width="80" height="80" viewBox="0 0 80 80">{[62, 44, 26].map((y) => <g key={y}><ellipse cx="40" cy={y} rx="32" ry="10" style={{ fill: 'var(--accent-rim)' }} /><ellipse cx="40" cy={y - 6} rx="32" ry="10" style={{ fill: 'var(--accent)' }} /></g>)}</svg>
         </div>
-        <span style={lab}>saved per 100 patients</span>
+        <span style={lab}>{c.saving_usd < 0 ? 'savings per 100 patients: a loss' : 'saved per 100 patients'}</span>
         <span style={ci}>95% CI {usdSigned(c.saving_at_cp_low_usd)} to {usdSigned(c.saving_at_cp_high_usd)}</span>
       </div>
     </div>

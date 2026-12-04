@@ -13,6 +13,9 @@ export interface Observation { splint: number; tester: number; dip: number; slip
 export interface Cost {
   inputs: { filament_usd: number; labor_min: number; wage_usd_per_hr: number; overhead_usd: number; commercial_pack_usd: number; commercial_pack_count: number; attended_print_min: number };
   screen: { comfort_min: number; dip_max_deg: number; slip_max_mm: number };
+  comparator: { splint: number; label: string; product: string; pack_price_usd: number; pack_count: number; pack_note?: string | null } | null;
+  breakeven_store_price_usd: number | null;
+  paper_scenario?: { store: string; labor_min: number; printed_unit_usd: number; bought_unit_usd: number; saving_usd: number };
   printed_unit_usd: number; bought_unit_usd: number; attended_print_unit_usd: number;
   pass: { k: number; n: number; rate: number; cp_low: number; cp_high: number };
   per100: { buy_usd: number; print_expected_usd: number; saving_usd: number; saving_pct: number; saving_at_cp_low_usd: number; saving_at_cp_high_usd: number };

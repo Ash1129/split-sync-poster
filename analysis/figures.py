@@ -88,24 +88,30 @@ def fig_savings(res, draws, t, out: Path, w=7.3, h=3.1):
     mc = res["cost"]["monte_carlo"]
     lo, hi = mc["ci_low_usd"], mc["ci_high_usd"]
     pt = res["cost"]["per100"]["saving_usd"]
+    step = mc["hist"]["step"]
+    edges = mc["hist"]["edges"]
+    money = lambda x: f"-\\${abs(x):,.0f}" if x < 0 else f"\\${x:,.0f}"
+    signed = lambda x: f"-\\${abs(x):,.0f}" if x < 0 else f"+\\${x:,.0f}"
     d = pd.DataFrame({"saving": draws})
     d["side"] = np.where(d["saving"] >= 0, "save", "lose")
     top = max(mc["hist"]["counts"])
+    pad = 0.04 * (max(edges[-1], 0) - min(edges[0], 0))
+    xlim = (min(edges[0], 0) - pad, max(edges[-1], 0) + pad)
     p = (
         ggplot(d, aes(x="saving", fill="side"))
         + annotate("rect", xmin=lo, xmax=hi, ymin=0, ymax=top * 1.25, fill=t["accent"], alpha=0.10)
-        + geom_histogram(binwidth=25, boundary=0, color="none")
+        + geom_histogram(binwidth=step, boundary=0, color="none")
         + geom_vline(xintercept=0, color=t["fg"], linetype="dashed", size=0.8)
         + geom_vline(xintercept=[lo, hi], color=t["accent"], size=0.7)
         + geom_vline(xintercept=pt, color=t["fg"], size=1.0)
-        + annotate("text", x=-8, y=top * 1.14, label="break-even", ha="right", color=t["fg"], size=9.5)
-        + annotate("text", x=pt - 8, y=top * 1.14, label=f"estimate ${pt:,.0f}", ha="right", color=t["fg"], size=9.5)
+        + annotate("text", x=-pad * 0.25, y=top * 1.14, label="break-even", ha="right", color=t["fg"], size=9.5)
+        + annotate("text", x=pt - pad * 0.25, y=top * 1.14, label=f"estimate {money(pt)}", ha="right", color=t["fg"], size=9.5)
         + scale_fill_manual(values={"save": t["accent"], "lose": t["mut"]})
-        + scale_x_continuous(breaks=list(range(-200, 501, 100)), labels=lambda v: [f"-${abs(int(x))}" if x < 0 else f"${int(x)}" for x in v])
+        + scale_x_continuous(limits=xlim, labels=lambda v: [f"-${abs(int(x))}" if x < 0 else f"${int(x)}" for x in v])
         + scale_y_continuous(expand=(0, 0, 0.02, 0))
         + labs(
             title="Figure 2. Simulated savings per 100 patients",
-            subtitle=f"Shaded band: 95% interval, -\\${abs(lo):,.0f} to +\\${hi:,.0f}. Dashed line: break-even.",
+            subtitle=f"Shaded band: 95% interval, {signed(lo)} to {signed(hi)}. Dashed line: break-even.",
             x="Savings per 100 patients (USD), print first versus buy for all",
             y=f"Draws (of {mc['draws']:,})",
         )

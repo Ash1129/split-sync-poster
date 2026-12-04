@@ -11,7 +11,7 @@ import run_analysis as ra  # noqa: E402
 
 df = ra.load()
 o = {y: ra.fit_outcome(df, y) for y in ra.OUTCOMES}
-c = ra.cost_model(df)
+c = ra.cost_model(df, paper=True)  # paper scenario: Oval-8 five-pack as the store price
 ours = {y: next(m for m in o[y]["means"] if m["splint"] == ra.REF) for y in o}
 mass = {m["splint"]: m["mean"] for m in o["mass"]["means"]}
 com = [v for s, v in mass.items() if s != ra.REF]

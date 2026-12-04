@@ -19,7 +19,7 @@ export default function PrintSheet({ data }: { data: Results }) {
     [fix(m('slip').mean) + ' mm', 'slippage', `95% CI ${fix(m('slip').ci_low)} to ${fix(m('slip').ci_high)}`],
     [fix(m('comfort').mean) + ' / 5', 'comfort', `95% CI ${fix(m('comfort').ci_low)} to ${fix(m('comfort').ci_high)}`],
     [fix(m('mass').mean) + ' g', 'mass', `SD ${fix(m('mass').sd)}`],
-    [usd(c.per100.saving_usd), 'saved per 100 patients', `95% CI ${usdSigned(c.per100.saving_at_cp_low_usd)} to ${usdSigned(c.per100.saving_at_cp_high_usd)}`],
+    [usd(c.per100.saving_usd), c.per100.saving_usd < 0 ? 'savings per 100: a loss' : 'saved per 100 patients', `95% CI ${usdSigned(c.per100.saving_at_cp_low_usd)} to ${usdSigned(c.per100.saving_at_cp_high_usd)}`],
     [`${c.pass.k} of ${c.pass.n}`, 'passed the fit screen', `95% CI ${(c.pass.cp_low * 100).toFixed(1)}% to ${(c.pass.cp_high * 100).toFixed(1)}%`],
   ];
   const f1 = data.figures.fig1, f2 = data.figures.fig2;
@@ -118,10 +118,10 @@ export default function PrintSheet({ data }: { data: Results }) {
             ))}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-around', fontSize: 13 }}><span>Print first</span><span>Buy for all</span></div>
-          <span style={{ ...big, fontSize: 52 }}>{usd(c.per100.saving_usd, 2)}</span>
-          <span style={{ fontSize: 13, fontWeight: 600 }}>saved per 100 patients ({c.per100.saving_pct.toFixed(1)}%)</span>
+          <span style={{ ...big, fontSize: 52 }}>{usd(Math.abs(c.per100.saving_usd), 2)}</span>
+          <span style={{ fontSize: 13, fontWeight: 600 }}>{c.per100.saving_usd < 0 ? 'extra cost per 100 patients when printing first' : `saved per 100 patients (${c.per100.saving_pct.toFixed(1)}%)`}</span>
           <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>95% CI {usdSigned(c.per100.saving_at_cp_low_usd)} to {usdSigned(c.per100.saving_at_cp_high_usd)}, from the Clopper-Pearson interval on the pass rate.</span>
-          <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>Print: {usd(c.printed_unit_usd, 2)} ({usd(c.inputs.filament_usd, 2)} filament, {c.inputs.labor_min} min labor at {usd(c.inputs.wage_usd_per_hr, 2)}/h, {usd(c.inputs.overhead_usd, 2)} assumed overhead). Store: {usd(c.bought_unit_usd, 2)}. A fully attended {c.inputs.attended_print_min}-minute print costs {usd(c.attended_print_unit_usd, 2)}.</span>
+          <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>Print: {usd(c.printed_unit_usd, 2)} ({usd(c.inputs.filament_usd, 2)} filament, {c.inputs.labor_min} min labor at {usd(c.inputs.wage_usd_per_hr, 2)}/h, {usd(c.inputs.overhead_usd, 2)} assumed overhead). Store: {usd(c.bought_unit_usd, 2)}{c.comparator ? ` (${c.comparator.label}, ${usd(c.comparator.pack_price_usd, 2)} for ${c.comparator.pack_count})` : ''}.{c.breakeven_store_price_usd != null ? ` Printing first pays off only above ${usd(c.breakeven_store_price_usd, 2)} per store splint.` : ''}</span>
           <span style={{ fontSize: 12 }}><b>Limitations:</b> healthy testers, short wear, thresholds not clinically validated.</span>
           <div style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
             {data.doe ? <>
