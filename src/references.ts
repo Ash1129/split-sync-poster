@@ -11,6 +11,7 @@ export const references = (d: Results): string[] => {
     'Dunn OJ. Multiple comparisons among means. Journal of the American Statistical Association. 1961;56(293):52-64.',
     'Seabold S, Perktold J. statsmodels: econometric and statistical modeling with Python. Proceedings of the 9th Python in Science Conference. 2010.',
     'Kibirige H, et al. plotnine: a grammar of graphics for Python (software).',
-    `Commercial price: Oval-8 finger splint ${c.commercial_pack_count}-pack at ${usd(c.commercial_pack_usd, 2)}, or ${usd(d.cost.bought_unit_usd, 2)} each (team price check).`,
+    ...(d.price_source ? [`Lineup prices: ${d.price_source.store} listings checked ${d.price_source.checked}, pack price divided by splints per pack (${d.splints.filter((s) => s.product).map((s) => `${s.product}, ${usd(s.pack_price_usd ?? 0, 2)} for ${s.pack_count}`).join('; ')}).`] : []),
+    `Cost model store price: Oval-8 finger splint ${c.commercial_pack_count}-pack at ${usd(c.commercial_pack_usd, 2)}, or ${usd(d.cost.bought_unit_usd, 2)} each (team price check).`,
   ];
 };

@@ -189,9 +189,13 @@ def main() -> None:
     cost = cost_model(df)
     draws = cost.pop("_draws")
     res["cost"] = cost
+    res["price_source"] = CFG.get("price_source")
     for s in res["splints"]:
         if s["ours"]:
             s["price_usd"] = round(cost["printed_unit_usd"], 2)
+        elif s.get("pack_price_usd") and s.get("pack_count"):
+            # Unit price of a commercial splint: listed pack price divided by splints in the pack.
+            s["price_usd"] = round(s["pack_price_usd"] / s["pack_count"], 2)
 
     doe_path = ROOT / CFG.get("doe_workbook", "")
     if CFG.get("doe_workbook") and doe_path.exists():

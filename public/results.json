@@ -16,41 +16,62 @@
   {
    "id": 1,
    "short": "Metal",
-   "label": "Metal strap",
-   "name": "Metal splint, white straps",
-   "price_usd": null,
+   "label": "Sopito metal",
+   "name": "Sopito aluminum splint",
+   "price_usd": 2.85,
+   "product": "Sopito Finger Splint, 3-Size Set",
+   "asin": "B0B5C6RWR4",
+   "pack_price_usd": 8.54,
+   "pack_count": 3,
    "ours": false
   },
   {
    "id": 2,
    "short": "Ring",
-   "label": "Clear ring",
-   "name": "Clear ring-style splint",
-   "price_usd": null,
+   "label": "RonJea ring",
+   "name": "RonJea clear oval splint",
+   "price_usd": 1.17,
+   "product": "RonJea 10Pcs Clear Oval Finger Splints & Sleeves Kit",
+   "asin": "B0D75XZQPT",
+   "pack_price_usd": 6.99,
+   "pack_count": 6,
+   "pack_note": "6 splints plus 4 sleeves",
    "ours": false
   },
   {
    "id": 3,
-   "short": "Shell",
-   "label": "White shell",
-   "name": "White shell, blue lining",
-   "price_usd": null,
+   "short": "Strap",
+   "label": "RonJea strap",
+   "name": "RonJea single-strap splint",
+   "price_usd": 1.4,
+   "product": "RonJea 5 Pcs Trigger Finger Splints",
+   "asin": "B0BW7G2P21",
+   "pack_price_usd": 6.99,
+   "pack_count": 5,
    "ours": false
   },
   {
    "id": 4,
    "short": "Fabric",
-   "label": "Black fabric",
-   "name": "Black fabric splint",
-   "price_usd": null,
+   "label": "Vive fabric",
+   "name": "Vive universal splint",
+   "price_usd": 3.5,
+   "product": "Vive Finger Splint (2 Pack)",
+   "asin": "B09ZKQ1451",
+   "pack_price_usd": 6.99,
+   "pack_count": 2,
    "ours": false
   },
   {
    "id": 5,
-   "short": "Beige",
-   "label": "Beige perforated",
-   "name": "Beige perforated splint",
-   "price_usd": null,
+   "short": "Mallet",
+   "label": "BBTO mallet",
+   "name": "BBTO mallet splint",
+   "price_usd": 1.0,
+   "product": "BBTO 10 Pcs Mallet Finger Splint, Beige",
+   "asin": "B08422X1HC",
+   "pack_price_usd": 9.99,
+   "pack_count": 10,
    "ours": false
   },
   {
@@ -1040,6 +1061,10 @@
     ]
    }
   }
+ },
+ "price_source": {
+  "store": "Amazon",
+  "checked": "2026-12-04"
  },
  "doe": {
   "source": {

@@ -58,6 +58,7 @@ export default function PrintSheet({ data }: { data: Results }) {
                     <Splint kind={s.id} size={50} decorative />
                     <span style={{ height: 30, fontSize: 12, lineHeight: '15px', color: s.ours ? 'var(--accent)' : 'var(--fg-2)' }}>{s.label}</span>
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{fix(meanOf(data, 'mass', s.id).mean)} g</span>
+                    <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>{s.price_usd != null ? usd(s.price_usd, 2) : ''}</span>
                   </div>
                 ))}
               </div>

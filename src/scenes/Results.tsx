@@ -110,7 +110,7 @@ export default function Results({ data, auto, reduced, onTouch }: SceneProps) {
   // Plain-text quantities of interest: the largest and smallest DIP differences versus ours.
   const dc = [...data.outcomes.dip.contrasts_vs_ours].sort((a, b) => b.estimate - a.estimate);
   const worst = dc[0], best = dc[dc.length - 1];
-  const nm = (id: number) => data.splints.find((x) => x.id === id)!.label.toLowerCase();
+  const nm = (id: number) => data.splints.find((x) => x.id === id)!.label;
   const same = best.ci_low <= 0 && best.ci_high >= 0;
 
   return (
@@ -204,7 +204,7 @@ export default function Results({ data, auto, reduced, onTouch }: SceneProps) {
 
       <StatTiles data={data} reduced={reduced} />
       <p style={{ position: 'absolute', left: 64, top: 964, width: 1792, margin: 0, fontSize: 19, lineHeight: 1.4, color: 'var(--fg-2)' }}>
-        <b style={{ color: 'var(--fg)' }}>For a clinic:</b> Split Sync allowed {fix(worst.estimate)}° less fingertip motion than the {nm(worst.splint)} splint (95% CI {fix(worst.ci_low)} to {fix(worst.ci_high)}) and {same ? 'was not detectably different from' : 'differed from'} the {nm(best.splint)} ({sign(best.estimate)}°, 95% CI {fix(best.ci_low)} to {fix(best.ci_high)}).
+        <b style={{ color: 'var(--fg)' }}>For a clinic:</b> Split Sync allowed {fix(worst.estimate)}° less fingertip motion than the {nm(worst.splint)} splint (95% CI {fix(worst.ci_low)} to {fix(worst.ci_high)}) and {same ? 'was not detectably different from' : 'differed from'} the {nm(best.splint)} splint ({sign(best.estimate)}°, 95% CI {fix(best.ci_low)} to {fix(best.ci_high)}).
       </p>
     </div>
   );

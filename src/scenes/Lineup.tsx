@@ -78,11 +78,14 @@ export default function Lineup({ data, auto, reduced, onTouch }: SceneProps) {
           <div aria-hidden style={{ width: 100, height: 120, display: 'flex', flexDirection: 'column-reverse', alignItems: 'center', paddingBottom: 8, boxSizing: 'border-box' }}>
             {Array.from({ length: nCoins }, (_, i) => (
               <motion.span key={`${active}-${i}`} initial={reduced ? false : { y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.07, type: 'spring', stiffness: 300, damping: 20 }}
-                style={{ display: 'block', width: 84, height: 22, marginTop: -10, boxSizing: 'border-box', borderRadius: '50%', ...(cur.price_usd == null ? { border: '2px dashed var(--fg-3)' } : { background: 'var(--accent)', boxShadow: '0 5px 0 var(--accent-rim)' }) }} />
+                style={{ display: 'block', width: 84, height: 22, marginTop: -10, boxSizing: 'border-box', borderRadius: '50%', ...(cur.price_usd == null ? { border: '2px dashed var(--fg-3)' } : cur.ours ? { background: 'var(--accent)', boxShadow: '0 5px 0 var(--accent-rim)' } : { background: 'var(--gray-hi)', boxShadow: '0 5px 0 var(--gray)' }) }} />
             ))}
           </div>
           {cur.price_usd != null
-            ? <span className="num" style={{ fontSize: 128, color: 'var(--accent)' }}>{usd(cur.price_usd, 2)}</span>
+            ? <span style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <span className="num" style={{ fontSize: 128, color: col }}>{usd(cur.price_usd, 2)}</span>
+                <span style={{ fontSize: 18, color: 'var(--fg-2)' }}>{cur.ours ? 'to print one' : `each: ${usd(cur.pack_price_usd ?? 0, 2)} for ${cur.pack_count} on ${data.price_source?.store ?? 'the listing'}`}</span>
+              </span>
             : <span style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 40, lineHeight: 1.1, color: 'var(--fg-3)' }}>Price not<br />recorded</span>}
         </div>
       </div>
