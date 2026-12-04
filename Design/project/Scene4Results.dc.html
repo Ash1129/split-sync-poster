@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Results</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body)">
+
+<div style="position: absolute; left: 64px; top: 40px; width: 1792px; height: 80px; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1.1; letter-spacing: -.02em">Held as still as the best</h2>
+<div role="group" aria-label="Choose a splint" style="display: flex; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+<button class="ss-chip" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="width: 132px; height: 64px; padding: 0; box-sizing: border-box; border-radius: 12px; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: 500 18px var(--font-body); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px">
+<dc-import name="Splint" kind="{{ c.kind }}" size="{{ c.size }}" hint-size="30px,42px"></dc-import>
+<span>{{ c.short }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 64px; top: 136px; width: 1792px; height: 560px; display: flex; gap: 16px">
+
+<div style="width: 550px; box-sizing: border-box; padding: 24px 28px; border-radius: var(--r-l); background: var(--bg-2); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 22px; font-weight: 500; color: var(--fg-2)">Bend under load</span>
+<svg role="img" aria-label="{{ bendAria }}" viewBox="0 0 520 300" width="494" height="285">
+<path d="M290 152 H506" style="fill: none; stroke: var(--fg-3); stroke-width: 2; stroke-dasharray: 6 8"></path>
+<path d="M495 170 L507 171 M493 188 L505 190 M489 205 L501 208 M484 222 L495 227 M477 239 L488 244" style="fill: none; stroke: var(--fg-3); stroke-width: 3; stroke-linecap: round"></path>
+<path d="{{ arc }}" style="fill: none; stroke: {{ col }}; stroke-width: 7; stroke-linecap: round"></path>
+<rect x="-60" y="110" width="370" height="84" rx="42" style="fill: var(--skin); stroke: var(--skin-edge); stroke-width: 3"></rect>
+<g style="transform: rotate({{ tipDeg }}deg); transform-origin: 290px 152px; transition: transform var(--t-slow) var(--ease)">
+<rect x="250" y="112" width="210" height="80" rx="40" style="fill: var(--skin); stroke: var(--skin-edge); stroke-width: 3"></rect>
+<rect x="394" y="106" width="60" height="16" rx="8" style="fill: var(--skin-edge)"></rect>
+</g>
+<rect x="150" y="100" width="150" height="104" rx="{{ rx }}" style="fill: {{ col }}; transition: fill var(--t-med)"></rect>
+<path d="M150 124 a28 28 0 0 1 0 56 Z" style="fill: var(--skin); opacity: {{ sleeveOp }}"></path>
+<g style="transform: rotate({{ tipDeg }}deg); transform-origin: 290px 152px; transition: transform var(--t-slow) var(--ease)">
+<rect x="240" y="100" width="172" height="104" rx="{{ rx }}" style="fill: {{ col }}; transition: fill var(--t-med)"></rect>
+<rect x="306" y="98" width="84" height="36" rx="8" style="fill: var(--skin); stroke: var(--accent-rim); stroke-width: 3; opacity: {{ sleeveOp }}"></rect>
+<path d="M310 152 H384" style="fill: none; stroke: var(--bg-2); stroke-width: 10; stroke-linecap: round; opacity: {{ slotOp }}"></path>
+</g>
+<circle cx="290" cy="152" r="6" style="fill: var(--fg)"></circle>
+<path d="M436 22 V76 M422 62 L436 78 L450 62" style="fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: {{ loadOp }}; transition: opacity var(--t-med)"></path>
+</svg>
+<div style="display: flex; align-items: baseline; gap: 16px">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: {{ numCol }}">{{ angText }}°</span>
+<span style="font-size: 22px; color: var(--fg-2)">of fingertip bend</span>
+</div>
+</div>
+
+<div style="width: 550px; box-sizing: border-box; padding: 24px 28px; border-radius: var(--r-l); background: var(--bg-2); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 22px; font-weight: 500; color: var(--fg-2)">Slip along the finger</span>
+<svg role="img" aria-label="{{ slipAria }}" viewBox="0 0 560 300" width="494" height="265">
+<rect x="-60" y="96" width="396" height="84" rx="42" style="fill: var(--skin); stroke: var(--skin-edge); stroke-width: 3"></rect>
+<rect x="272" y="90" width="56" height="16" rx="8" style="fill: var(--skin-edge)"></rect>
+<rect x="160" y="86" width="152" height="104" rx="{{ rx }}" style="fill: none; stroke: var(--fg-3); stroke-width: 2; stroke-dasharray: 6 8"></rect>
+<g style="transform: translateX({{ slipPx }}px); transition: transform var(--t-slow) var(--ease)">
+<rect x="160" y="86" width="152" height="104" rx="{{ rx }}" style="fill: {{ col }}; stroke: {{ col }}; stroke-width: 4; transition: fill var(--t-med)"></rect>
+<path d="M158 110 a28 28 0 0 1 0 56 Z" style="fill: var(--skin); opacity: {{ sleeveOp }}"></path>
+<rect x="208" y="84" width="84" height="36" rx="8" style="fill: var(--skin); stroke: var(--accent-rim); stroke-width: 3; opacity: {{ sleeveOp }}"></rect>
+<path d="M196 138 H276" style="fill: none; stroke: var(--bg-2); stroke-width: 10; stroke-linecap: round; opacity: {{ slotOp }}"></path>
+</g>
+<path d="M312 236 H557 M312 226 V246 M347 230 V242 M382 226 V246 M417 230 V242 M452 226 V246 M487 230 V242 M522 226 V246 M557 230 V242" style="fill: none; stroke: var(--fg-3); stroke-width: 2; stroke-linecap: round"></path>
+<rect x="312" y="230" width="245" height="12" rx="3" style="fill: {{ col }}; transform: scaleX({{ slipFrac }}); transform-origin: 312px 236px; transition: transform var(--t-slow) var(--ease)"></rect>
+<g style="fill: var(--fg-2); font-family: var(--font-body); font-size: 18px; text-anchor: middle">
+<text x="312" y="274">0</text><text x="382" y="274">20</text><text x="452" y="274">40</text><text x="522" y="274">60</text>
+</g>
+</svg>
+<div style="display: flex; align-items: baseline; gap: 16px">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: {{ numCol }}">{{ slipText }}</span>
+<span style="font-family: var(--font-display); font-weight: 500; font-size: 56px; color: var(--fg-2)">mm</span>
+<span style="font-size: 22px; color: var(--fg-2)">of slip</span>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1; box-sizing: border-box; padding: 20px; border-radius: var(--r-m); background: var(--bg-2); border: 1px solid var(--line)"><dc-import name="ChartCoef" hint-size="620px,232px"></dc-import></div>
+<div style="flex: 1; box-sizing: border-box; padding: 20px; border-radius: var(--r-m); background: var(--bg-2); border: 1px solid var(--line)"><dc-import name="ChartSavings" hint-size="620px,232px"></dc-import></div>
+</div>
+</div>
+
+<div style="position: absolute; left: 64px; top: 712px; width: 1792px; height: 260px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="box-sizing: border-box; padding: 22px 28px; border-radius: var(--r-l); background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: var(--accent)">1.0°</span>
+<svg aria-hidden="true" width="80" height="80" viewBox="0 0 80 80" style="fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round"><path d="M8 40 H42 L72 44"></path><path d="M60 26 A20 20 0 0 1 62 58" style="stroke: var(--fg-3); stroke-width: 4"></path></svg>
+</div>
+<span style="font-size: 24px; font-weight: 500">of motion allowed</span>
+<span style="font-size: 20px; color: var(--fg-2)">95% CI -0.4 to 2.4</span>
+</div>
+<div style="box-sizing: border-box; padding: 22px 28px; border-radius: var(--r-l); background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: var(--accent)">0.0</span><span style="font-family: var(--font-display); font-weight: 500; font-size: 52px; color: var(--fg-2)">mm</span></span>
+<svg aria-hidden="true" width="80" height="80" viewBox="0 0 80 80" style="fill: none; stroke: var(--fg-3); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="24" width="50" height="24" rx="12"></rect><rect x="30" y="18" width="36" height="36" rx="10" style="stroke: var(--accent); stroke-width: 8"></rect><path d="M30 70 H66 M30 64 V76 M66 64 V76"></path></svg>
+</div>
+<span style="font-size: 24px; font-weight: 500">slippage</span>
+<span style="font-size: 20px; color: var(--fg-2)">95% CI -2.7 to 2.7</span>
+</div>
+<div style="box-sizing: border-box; padding: 22px 28px; border-radius: var(--r-l); background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: var(--accent)">3.7</span><span style="font-family: var(--font-display); font-weight: 500; font-size: 52px; color: var(--fg-2)">/ 5</span></span>
+<svg aria-hidden="true" width="24" height="96" viewBox="0 0 24 96"><circle cx="12" cy="86" r="8" style="fill: var(--accent)"></circle><circle cx="12" cy="67" r="8" style="fill: var(--accent)"></circle><circle cx="12" cy="48" r="8" style="fill: var(--accent)"></circle><circle cx="12" cy="29" r="8" style="fill: var(--accent); opacity: .6"></circle><circle cx="12" cy="10" r="7" style="fill: none; stroke: var(--fg-3); stroke-width: 2"></circle></svg>
+</div>
+<span style="font-size: 24px; font-weight: 500">comfort</span>
+<span style="font-size: 20px; color: var(--fg-2)">95% CI 2.7 to 4.6</span>
+</div>
+<div style="box-sizing: border-box; padding: 22px 28px; border-radius: var(--r-l); background: var(--bg-2); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: var(--accent)">$247</span>
+<svg aria-hidden="true" width="80" height="80" viewBox="0 0 80 80"><ellipse cx="40" cy="62" rx="32" ry="10" style="fill: var(--accent-rim)"></ellipse><ellipse cx="40" cy="56" rx="32" ry="10" style="fill: var(--accent)"></ellipse><ellipse cx="40" cy="44" rx="32" ry="10" style="fill: var(--accent-rim)"></ellipse><ellipse cx="40" cy="38" rx="32" ry="10" style="fill: var(--accent)"></ellipse><ellipse cx="40" cy="26" rx="32" ry="10" style="fill: var(--accent-rim)"></ellipse><ellipse cx="40" cy="20" rx="32" ry="10" style="fill: var(--accent)"></ellipse></svg>
+</div>
+<span style="font-size: 24px; font-weight: 500">saved per 100 patients</span>
+<span style="font-size: 20px; color: var(--fg-2)">95% CI -$176 to +$488</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"auto":{"editor":"boolean","default":true},"onTouch":{"editor":null},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { sel: 5, loaded: false };
+  data() {
+    // Workbook means: fingertip (DIP) change in degrees, slip in mm.
+    return [
+      { kind: '1', short: 'Metal', ang: 0.7, slip: 21.8 },
+      { kind: '2', short: 'Ring', ang: 0.5, slip: 1.5 },
+      { kind: '3', short: 'Shell', ang: 14.0, slip: 2.5 },
+      { kind: '4', short: 'Fabric', ang: 21.7, slip: 0.2 },
+      { kind: '5', short: 'Beige', ang: 6.3, slip: 61.0 },
+      { kind: '6', short: 'Ours', ang: 1.0, slip: 0.0 },
+    ];
+  }
+  componentDidMount() {
+    this.hold = 0;
+    this.cycles = 0;
+    this.seq = 0;
+    const tour = [5, 3, 4];
+    this.timer = setInterval(() => {
+      const loaded = !this.state.loaded;
+      const next = { loaded };
+      if (!loaded) {
+        this.cycles += 1;
+        const idle = Date.now() - this.hold > 10000;
+        if ((this.props.auto ?? true) && idle && this.cycles % 2 === 0) {
+          this.seq = (this.seq + 1) % tour.length;
+          next.sel = tour[this.seq];
+        }
+      }
+      this.setState(next);
+    }, 1700);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  pick(i) {
+    this.hold = Date.now();
+    this.cycles = 0;
+    if (this.props.onTouch) this.props.onTouch();
+    this.setState({ sel: i, loaded: false });
+  }
+  renderVals() {
+    const D = this.data();
+    const { sel, loaded } = this.state;
+    const cur = D[sel];
+    const ours = sel === 5;
+    const rad = (cur.ang * Math.PI) / 180;
+    const ex = (290 + 200 * Math.cos(rad)).toFixed(1);
+    const ey = (152 + 200 * Math.sin(rad)).toFixed(1);
+    return {
+      chips: D.map((d, i) => ({
+        ...d, size: 30, on: i === sel,
+        bd: i === sel ? (i === 5 ? 'var(--accent)' : 'var(--fg)') : 'var(--line)',
+        bg: i === sel ? 'var(--bg-3)' : 'transparent',
+        fg: i === sel ? 'var(--fg)' : 'var(--fg-2)',
+        pick: () => this.pick(i),
+      })),
+      col: ours ? 'var(--accent)' : 'var(--gray)',
+      numCol: ours ? 'var(--accent)' : 'var(--fg)',
+      // Ours is drawn as the open sleeve: square ends, front window, base notch.
+      rx: ours ? 8 : 24, sleeveOp: ours ? 1 : 0, slotOp: ours ? 0 : 0.45,
+      arc: 'M 490 152 A 200 200 0 0 1 ' + ex + ' ' + ey,
+      tipDeg: loaded ? cur.ang : 0,
+      loadOp: loaded ? 1 : 0.25,
+      slipPx: loaded ? Math.round(cur.slip * 3.5) : 0,
+      slipFrac: loaded ? Math.min(1, cur.slip / 70) : 0,
+      angText: cur.ang.toFixed(1),
+      slipText: cur.slip.toFixed(1),
+      bendAria: 'Side view of a finger. Under load the fingertip bends ' + cur.ang.toFixed(1) + ' degrees in this splint.',
+      slipAria: 'Side view of a finger. This splint slides ' + cur.slip.toFixed(1) + ' millimetres toward the fingertip.',
+    };
+  }
+}
+</script>
+</body>
+</html>

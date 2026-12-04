@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Savings histogram</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 620px; height: 232px; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-body); color: var(--fg)">
+<div style="height: 24px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 17px; font-weight: 600">Savings per 100 patients</span>
+<span style="font-size: 15px; color: var(--fg-2)">95% interval</span>
+</div>
+<div role="img" aria-label="Histogram of savings per 100 patients. Mean 247 dollars, 95 percent interval from minus 176 to plus 488 dollars. Most of the mass sits above zero." style="position: relative; width: 620px; height: 170px; border-bottom: 1px solid var(--fg-3)">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; display: flex; align-items: flex-end; gap: 3px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="20">
+<span style="flex: 1; height: {{ b.h }}px; background: {{ b.bg }}; border-radius: 3px 3px 0 0"></span>
+</sc-for>
+</div>
+<div style="position: absolute; left: 216px; top: 24px; bottom: 0; width: 0; border-left: 2px dashed var(--fg-2)"></div>
+<div style="position: absolute; left: 108px; top: 24px; width: 412px; height: 10px; box-sizing: border-box; border: 3px solid var(--fg); border-bottom: 0"></div>
+<div style="position: absolute; left: 369px; top: 24px; bottom: 0; width: 3px; background: var(--fg)"></div>
+<div style="position: absolute; left: 310px; top: 0; width: 120px; text-align: center; font-size: 15px; font-weight: 600">mean $247</div>
+</div>
+<div style="position: relative; width: 620px; height: 22px; font-size: 15px; color: var(--fg-2)">
+<span style="position: absolute; left: 63px; width: 60px; text-align: center">-$200</span>
+<span style="position: absolute; left: 187px; width: 60px; text-align: center">$0</span>
+<span style="position: absolute; left: 311px; width: 60px; text-align: center">$200</span>
+<span style="position: absolute; left: 435px; width: 60px; text-align: center">$400</span>
+<span style="position: absolute; left: 559px; width: 60px; text-align: center">$600</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":620,"height":232}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Illustrative shape: 20 bins of $50 from -$350 to +$650, drawn to match the stated mean and interval.
+    // Replace with the real simulation counts.
+    const counts = [1, 1, 2, 3, 4, 6, 8, 11, 14, 18, 23, 28, 32, 33, 29, 21, 12, 5, 2, 1];
+    return {
+      bars: counts.map((n, i) => ({ h: Math.round(n * 3.8), bg: i < 7 ? 'var(--gray)' : 'var(--accent)' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

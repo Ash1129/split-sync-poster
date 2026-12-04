@@ -1,0 +1,54 @@
+/* Split Sync design tokens. Dark stage by default; add class "paper" on a root for print. */
+:root{
+  --bg:#0A0C0F; --bg-2:#12161B; --bg-3:#1B2128; --line:#2C343D;
+  --fg:#F4F6F8; --fg-2:#B1B9C2; --fg-3:#86909B;
+  --accent:#FF6B1A; --accent-soft:#FFB58C; --accent-wash:rgba(255,107,26,.16); --accent-rim:#B8440A; --accent-ink:#160802;
+  --gray:#77818C; --gray-lo:#4A535D; --gray-hi:#C5CCD3;
+  --skin:#222932; --skin-edge:#3B4551;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --num-xl:220px; --num-l:128px; --num-m:64px;
+  --label-l:28px; --label:22px; --label-s:18px;
+  --r-s:8px; --r-m:16px; --r-l:28px;
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:160ms; --t-med:420ms; --t-slow:1100ms;
+}
+.paper{
+  --bg:#FFFFFF; --bg-2:#F3F4F6; --bg-3:#ECEEF1; --line:#C4CAD1;
+  --fg:#111418; --fg-2:#3F4750; --fg-3:#636B75;
+  --accent:#C2410C; --accent-soft:#9A3412; --accent-wash:rgba(194,65,12,.12); --accent-rim:#7C2D12; --accent-ink:#FFFFFF;
+  --gray:#8B939C; --gray-lo:#B9C0C7; --gray-hi:#5B636C;
+  --skin:#DDE1E6; --skin-edge:#AEB5BD;
+}
+
+/* States */
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent-soft);outline-offset:4px}
+.ss-btn{transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
+.ss-btn:hover{background:var(--bg-3);border-color:var(--fg-3)}
+.ss-btn:active{transform:scale(.94)}
+.ss-seg:hover span:first-child{color:var(--fg)}
+.ss-chip{transition:box-shadow var(--t-fast),transform var(--t-fast)}
+.ss-chip:hover{box-shadow:0 0 0 2px var(--fg-3)}
+.ss-chip:active{transform:scale(.97)}
+
+/* Range slider */
+.ss-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:grab}
+.ss-range:active{cursor:grabbing}
+.ss-range::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--line)}
+.ss-range::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
+.ss-range::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-13px;border-radius:50%;background:var(--fg);border:6px solid var(--accent);box-shadow:0 0 0 0 var(--accent-wash);transition:box-shadow var(--t-fast)}
+.ss-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--fg);border:6px solid var(--accent)}
+.ss-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 10px var(--accent-wash)}
+.ss-range:active::-webkit-slider-thumb{box-shadow:0 0 0 16px var(--accent-wash)}
+
+/* Motion */
+.ss-in{animation:ss-in .7s var(--ease) both}
+.ss-fill{transform-origin:left center;animation:ss-fill linear both}
+.ss-turn{animation:ss-turn 14s ease-in-out infinite alternate}
+.ss-curl{animation:ss-curl 5s ease-in-out infinite}
+.ss-pulse{animation:ss-pulse 1.6s ease-in-out infinite}
+@keyframes ss-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ss-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ss-turn{from{transform:perspective(1800px) rotateY(-16deg) rotateZ(-2deg)}to{transform:perspective(1800px) rotateY(16deg) rotateZ(2deg)}}
+@keyframes ss-curl{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+@keyframes ss-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ss-turn,.ss-curl,.ss-pulse,.ss-in{animation:none}}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The six splints</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body)">
+<h2 style="position: absolute; left: 96px; top: 60px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1.1; letter-spacing: -.02em">Which one holds a finger still?</h2>
+
+<div aria-hidden="true" style="position: absolute; left: 64px; top: 630px; width: 1792px; height: 10px; border-radius: 3px; background: var(--bg-3); border-top: 1px solid var(--line)"></div>
+
+<div style="position: absolute; left: 96px; top: 180px; width: 1728px; height: 510px; display: flex; justify-content: space-between">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+<button class="ss-lift" onMouseEnter="{{ it.pick }}" onFocus="{{ it.pick }}" onClick="{{ it.pick }}" aria-label="{{ it.name }}" aria-pressed="{{ it.on }}" style="width: 270px; height: 510px; padding: 0; border: 0; border-radius: var(--r-m); background: none; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center">
+<span style="height: 450px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
+<span style="display: block; transform: translateY({{ it.lift }}px) scale({{ it.scale }}); transform-origin: 50% 100%; transition: transform var(--t-med) var(--ease)"><dc-import name="Splint" kind="{{ it.kind }}" size="{{ it.size }}" hint-size="220px,308px"></dc-import></span>
+<span aria-hidden="true" style="display: block; width: {{ it.shadowW }}px; height: 8px; margin-top: -4px; border-radius: 50%; background: #000; opacity: .7; transition: width var(--t-med) var(--ease)"></span>
+</span>
+<span style="margin-top: 30px; font-size: 22px; font-weight: 500; color: {{ it.labelColor }}; transition: color var(--t-fast)">{{ it.short }}</span>
+</button>
+</sc-for>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: {{ caretLeft }}px; top: 708px; width: 28px; height: 28px; background: var(--bg-2); transform: rotate(45deg); transition: left var(--t-med) var(--ease)"></div>
+<div aria-live="polite" style="position: absolute; left: 96px; top: 720px; width: 1728px; height: 250px; box-sizing: border-box; padding: 0 56px; border-radius: var(--r-l); background: var(--bg-2); display: flex; align-items: center; gap: 56px">
+<div style="width: 440px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {{ tagColor }}">{{ tag }}</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1">{{ name }}</span>
+</div>
+<div style="width: 520px; display: flex; align-items: center; gap: 24px">
+<svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120">
+<rect x="30" y="4" width="60" height="8" rx="4" style="fill: var(--fg-3)"></rect>
+<path d="M60 12 V20" style="stroke: var(--fg-3); stroke-width: 6"></path>
+<circle cx="60" cy="66" r="46" style="fill: none; stroke: var(--line); stroke-width: 6"></circle>
+<path d="M27 85 L33 81.5 M22 66 H29 M27 47 L33 50.5 M41 33 L44.5 39 M60 28 V35 M79 33 L75.5 39 M93 47 L87 50.5 M98 66 H91 M93 85 L87 81.5" style="fill: none; stroke: var(--fg-3); stroke-width: 3; stroke-linecap: round"></path>
+<g style="transform: rotate({{ needle }}deg); transform-origin: 60px 66px; transition: transform var(--t-slow) var(--ease)"><path d="M60 66 V30" style="fill: none; stroke: {{ col }}; stroke-width: 7; stroke-linecap: round"></path></g>
+<circle cx="60" cy="66" r="7" style="fill: var(--fg)"></circle>
+</svg>
+<div style="display: flex; align-items: baseline; gap: 12px">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: {{ col }}">{{ mass }}</span>
+<span style="font-family: var(--font-display); font-weight: 500; font-size: 56px; color: var(--fg-2)">g</span>
+</div>
+</div>
+<div style="flex: 1; display: flex; align-items: center; gap: 24px">
+<div aria-hidden="true" style="width: 100px; height: 120px; display: flex; flex-direction: column-reverse; align-items: center; padding-bottom: 8px; box-sizing: border-box">
+<sc-for list="{{ coins }}" as="c" hint-placeholder-count="5">
+<span style="display: block; width: 84px; height: 22px; margin-top: -10px; box-sizing: border-box; border-radius: 50%; background: {{ c.bg }}; border: {{ c.bd }}; box-shadow: {{ c.rim }}"></span>
+</sc-for>
+</div>
+<sc-if value="{{ hasPrice }}" hint-placeholder-val="{{ true }}">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: 1; letter-spacing: -.03em; color: var(--accent)">{{ price }}</span>
+</sc-if>
+<sc-if value="{{ noPrice }}" hint-placeholder-val="{{ false }}">
+<span style="font-family: var(--font-display); font-weight: 500; font-size: 64px; line-height: 1; color: var(--fg-3)">[PRICE]</span>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"auto":{"editor":"boolean","default":true},"onTouch":{"editor":null},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { active: 0 };
+  data() {
+    // mass: workbook means (g). price: only ours is known; the others await store prices.
+    return [
+      { kind: '1', short: 'Metal strap', name: 'Metal splint, white straps', mass: 14.8, price: null },
+      { kind: '2', short: 'Clear ring', name: 'Clear ring-style splint', mass: 1.5, price: null },
+      { kind: '3', short: 'White shell', name: 'White shell, blue lining', mass: 3.0, price: null },
+      { kind: '4', short: 'Black fabric', name: 'Black fabric splint', mass: 7.8, price: null },
+      { kind: '5', short: 'Beige perforated', name: 'Beige perforated splint', mass: 4.8, price: null },
+      { kind: '6', short: 'Split Sync', name: 'Split Sync, 3D printed', mass: 4.5, price: 2.46 },
+    ];
+  }
+  componentDidMount() {
+    this.hold = 0;
+    this.rest = 0;
+    this.timer = setInterval(() => {
+      if (!(this.props.auto ?? true) || Date.now() - this.hold < 8000) return;
+      if (this.state.active < 5) { this.setState({ active: this.state.active + 1 }); this.rest = 0; }
+      else if (++this.rest >= 4) { this.rest = 0; this.setState({ active: 0 }); }
+    }, 1900);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  pick(i) {
+    this.hold = Date.now();
+    if (this.props.onTouch) this.props.onTouch();
+    if (i !== this.state.active) this.setState({ active: i });
+  }
+  renderVals() {
+    const D = this.data();
+    const a = this.state.active;
+    const cur = D[a];
+    const ours = a === 5;
+    const nCoins = cur.price == null ? 3 : Math.max(1, Math.round(cur.price / 0.5));
+    return {
+      items: D.map((d, i) => ({
+        ...d, on: i === a, size: 220,
+        lift: i === a ? -44 : 0, scale: i === a ? 1.06 : 1, shadowW: i === a ? 90 : 150,
+        labelColor: i === a ? (i === 5 ? 'var(--accent)' : 'var(--fg)') : 'var(--fg-3)',
+        pick: () => this.pick(i),
+      })),
+      caretLeft: Math.round(96 + a * 291.6 + 135 - 14),
+      tag: ours ? 'Ours' : 'Store-bought',
+      tagColor: ours ? 'var(--accent)' : 'var(--fg-3)',
+      name: cur.name,
+      col: ours ? 'var(--accent)' : 'var(--fg)',
+      mass: cur.mass.toFixed(1),
+      needle: Math.round(-120 + (cur.mass / 16) * 240),
+      hasPrice: cur.price != null, noPrice: cur.price == null,
+      price: cur.price != null ? '$' + cur.price.toFixed(2) : '',
+      coins: Array.from({ length: nCoins }, () => (cur.price == null
+        ? { bg: 'transparent', bd: '2px dashed var(--fg-3)', rim: 'none' }
+        : { bg: 'var(--accent)', bd: '0', rim: '0 5px 0 var(--accent-rim)' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

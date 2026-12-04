@@ -1,0 +1,34 @@
+@import './tokens.css';
+
+html,body,#root{height:100%}
+body{margin:0;background:#000;color:var(--fg);font-family:var(--font-body);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.viewport{position:fixed;inset:0;background:#000;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--fg);outline:none;transform-origin:center center;touch-action:pan-y}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.eyebrow{font-size:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.num{font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ss-lift{border-radius:var(--r-m)}
+.ss-range.cool::-webkit-slider-thumb{border-color:var(--gray-hi)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.modal-back{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20}
+.modal{width:1100px;max-height:860px;overflow:auto;box-sizing:border-box;padding:44px 52px;border-radius:var(--r-l);background:var(--bg-2);border:1px solid var(--line)}
+.modal h2{margin:0 0 20px;font:700 40px var(--font-display)}
+.modal h3{margin:28px 0 10px;font:600 20px var(--font-body);color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.modal li,.modal p{font-size:20px;line-height:1.45;color:var(--fg-2);margin:0 0 10px}
+.modal ol{margin:0;padding-left:28px}
+.print-sheet{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ss-fill{animation:none}
+  *{transition-duration:0s!important}
+}
+
+@media print{
+  @page{size:17in 11in;margin:0}
+  html,body,#root{height:auto}
+  body{background:#fff;overflow:visible}
+  .viewport{display:none!important}
+  .print-sheet{display:flex;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-after:avoid;break-inside:avoid}
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split Sync print layout</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="paper" style="width: 1632px; height: 1056px; box-sizing: border-box; padding: 48px; background: var(--bg); color: var(--fg); font-family: var(--font-body); display: flex; flex-direction: column; gap: 16px">
+
+<header style="height: 92px; box-sizing: border-box; padding-bottom: 12px; border-bottom: 2px solid var(--fg); display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; align-items: baseline; gap: 28px">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -.03em">Split Sync</h1>
+<p style="margin: 0; font-size: 22px; font-weight: 500">A <b style="color: var(--accent)">$2.46</b> printed splint held the finger as still as the best store-bought one.</p>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; text-align: right; color: var(--fg-2)">Abdullah Alnamlah, Ashwin Prajeeth,<br>Daoming Zhang, Spenser Witt. Cornell.</p>
+</header>
+
+<div style="height: 852px; display: flex; gap: 18px">
+<div style="width: 1298px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="height: 250px; display: flex; gap: 18px">
+<section style="width: 250px; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase"><span style="color: var(--accent)">1</span> The splint</h2>
+<div style="flex: 1; display: flex; align-items: center; gap: 14px">
+<dc-import name="Splint" kind="6" size="{{ big }}" hint-size="110px,154px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 1; color: var(--accent)">$2.46</span>
+<span style="font-size: 13px">to print one</span>
+<span style="font-size: 13px; color: var(--fg-2)">3D printed, 4.5 g</span>
+</div>
+</div>
+</section>
+
+<section style="width: 520px; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase"><span style="color: var(--accent)">2</span> Question: which of six holds still?</h2>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 6px">
+<sc-for list="{{ lineup }}" as="s" hint-placeholder-count="6">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<dc-import name="Splint" kind="{{ s.kind }}" size="{{ s.size }}" hint-size="62px,87px"></dc-import>
+<span style="height: 30px; font-size: 12px; line-height: 15px; color: {{ s.col }}">{{ s.name }}</span>
+<span style="font-size: 14px; font-weight: 600">{{ s.mass }} g</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="flex: 1; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase"><span style="color: var(--accent)">3</span> Data and method</h2>
+<div style="flex: 1; display: flex; align-items: center; gap: 28px">
+<div role="img" aria-label="Six splints by three testers, 18 fittings" style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 4px; padding-left: 24px; font-size: 12px; color: var(--fg-2)"><span style="width: 44px; text-align: center">T1</span><span style="width: 44px; text-align: center">T2</span><span style="width: 44px; text-align: center">T3</span></div>
+<sc-for list="{{ grid }}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 4px"><span style="width: 20px; font-size: 12px; color: var(--fg-2)">{{ r.n }}</span><span style="width: 44px; height: 20px; border-radius: 4px; background: {{ r.bg }}"></span><span style="width: 44px; height: 20px; border-radius: 4px; background: {{ r.bg }}"></span><span style="width: 44px; height: 20px; border-radius: 4px; background: {{ r.bg }}"></span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<span style="font-size: 13px; color: var(--fg-2)">18 fittings, four measures each</span>
+<span><b>Angle</b>, degrees</span>
+<span><b>Slip</b>, mm</span>
+<span><b>Comfort</b>, 1 to 5</span>
+<span><b>Mass</b>, grams</span>
+<span style="font-size: 12px; color: var(--accent)">Orange row: Split Sync</span>
+</div>
+</div>
+</section>
+</div>
+
+<div style="height: 350px; display: flex; gap: 18px">
+<div style="width: 640px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">Voice of the customer</span>
+<div style="width: 640px; height: 304px"><div style="width: 800px; height: 380px; transform: scale(.8); transform-origin: 0 0"><dc-import name="DiagramVoc" hint-size="800px,380px"></dc-import></div></div>
+</div>
+<div style="width: 640px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">SIPOC: how each splint gets made</span>
+<div style="width: 640px; height: 304px"><div style="width: 800px; height: 380px; transform: scale(.8); transform-origin: 0 0"><dc-import name="DiagramSipoc" hint-size="800px,380px"></dc-import></div></div>
+</div>
+</div>
+
+<div style="height: 216px; display: flex; gap: 18px; align-items: center">
+<section style="width: 332px; height: 216px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase"><span style="color: var(--accent)">4</span> Results: Split Sync</h2>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center"><span style="font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--accent)">1.0°</span><span style="font-size: 12px; font-weight: 600">of motion allowed</span><span style="font-size: 12px; color: var(--fg-2)">95% CI -0.4 to 2.4</span></div>
+<div style="box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center"><span style="font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--accent)">0.0 mm</span><span style="font-size: 12px; font-weight: 600">slippage</span><span style="font-size: 12px; color: var(--fg-2)">95% CI -2.7 to 2.7</span></div>
+<div style="box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center"><span style="font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--accent)">3.7 / 5</span><span style="font-size: 12px; font-weight: 600">comfort</span><span style="font-size: 12px; color: var(--fg-2)">95% CI 2.7 to 4.6</span></div>
+<div style="box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; justify-content: center"><span style="font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--accent)">$247</span><span style="font-size: 12px; font-weight: 600">saved per 100 patients</span><span style="font-size: 12px; color: var(--fg-2)">95% CI -$176 to +$488</span></div>
+</div>
+</section>
+<div style="width: 465px; height: 174px"><div style="width: 620px; height: 232px; transform: scale(.75); transform-origin: 0 0"><dc-import name="ChartCoef" hint-size="620px,232px"></dc-import></div></div>
+<div style="width: 465px; height: 174px"><div style="width: 620px; height: 232px; transform: scale(.75); transform-origin: 0 0"><dc-import name="ChartSavings" hint-size="620px,232px"></dc-import></div></div>
+</div>
+</div>
+
+<section style="flex: 1; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase"><span style="color: var(--accent)">5</span> So what</h2>
+<span style="font-size: 13px; color: var(--fg-2)">Cost per 100 patients</span>
+<div role="img" aria-label="Printing in house costs 246 dollars per 100 patients. Buying costs 493 dollars." style="height: 190px; display: flex; justify-content: space-around; align-items: flex-end; border-bottom: 1px solid var(--fg-3)">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 14px; font-weight: 600">$246</span><span style="display: block; width: 64px; height: 75px; background: var(--accent)"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 14px; font-weight: 600">$493</span><span style="display: block; width: 64px; height: 150px; background: var(--gray)"></span></div>
+</div>
+<div style="display: flex; justify-content: space-around; font-size: 13px"><span>Print</span><span>Buy</span></div>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; color: var(--accent)">$247</span>
+<span style="font-size: 13px; font-weight: 600">saved per 100 patients</span>
+<div aria-hidden="true" style="position: relative; height: 28px">
+<span style="position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--line)"></span>
+<span style="position: absolute; left: 39px; top: 4px; width: 116px; height: 20px; box-sizing: border-box; border-radius: 4px; background: var(--accent-wash); border: 1px solid var(--accent)"></span>
+<span style="position: absolute; left: 112px; top: 0; width: 3px; height: 28px; background: var(--fg)"></span>
+<span style="position: absolute; left: 70px; top: 7px; width: 1px; height: 14px; background: var(--fg-2)"></span>
+</div>
+<span style="font-size: 12px; color: var(--fg-2)">95% CI -$176 to +$488. Thin tick marks $0.</span>
+<span style="font-size: 12px; color: var(--fg-2)">Assumes 90% print pass rate, 5 min labor, $4.93 store price.</span>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<span style="font-weight: 600">Next: one experiment, four factors</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 56 56" style="fill: none; stroke: var(--fg); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round"><rect x="6" y="6" width="44" height="44" rx="12"></rect><rect x="18" y="18" width="20" height="20" rx="5" style="stroke: var(--accent)"></rect></svg>Wall thickness</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 56 56" style="fill: none; stroke: var(--fg); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round"><circle cx="24" cy="26" r="18"></circle><circle cx="24" cy="26" r="6" style="stroke: var(--accent)"></circle><path d="M36 40 q8 10 16 8"></path></svg>Material</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 56 56" style="fill: none; stroke: var(--fg); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round"><rect x="10" y="6" width="20" height="44" rx="10"></rect><path d="M44 8 V48 M38 14 L44 8 L50 14 M38 42 L44 48 L50 42" style="stroke: var(--accent)"></path></svg>Length</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 56 56" style="fill: none; stroke: var(--fg); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round"><rect x="12" y="4" width="32" height="48" rx="14"></rect><path d="M22 20 H34 M22 28 H34 M22 36 H34" style="stroke: var(--accent)"></path></svg>Ventilation</span>
+<span style="font-size: 12px; color: var(--fg-3)">Planned. No results yet.</span>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1632,"height":1056}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ['Metal, white straps', 'Clear ring', 'White shell, blue lining', 'Black fabric', 'Beige perforated', 'Split Sync'];
+    const mass = ['14.8', '1.5', '3.0', '7.8', '4.8', '4.5'];
+    return {
+      big: 110,
+      lineup: names.map((name, i) => ({ kind: String(i + 1), size: 62, name, mass: mass[i], col: i === 5 ? 'var(--accent)' : 'var(--fg-2)' })),
+      grid: [1, 2, 3, 4, 5, 6].map((n) => ({ n, bg: n === 6 ? 'var(--accent)' : 'var(--gray-lo)' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

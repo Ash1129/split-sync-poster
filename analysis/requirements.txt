@@ -1,0 +1,6 @@
+openpyxl
+pandas
+numpy
+scipy
+statsmodels
+plotnine

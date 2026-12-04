@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split Sync site</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div tabindex="0" onKeyDown="{{ onKey }}" onWheel="{{ touch }}" style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); outline: none">
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}"><div class="ss-in" style="position: absolute; left: 0; top: 0"><dc-import name="Scene1Hero" auto="{{ auto }}" on-touch="{{ touch }}" hint-size="1920px,1080px"></dc-import></div></sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><div class="ss-in" style="position: absolute; left: 0; top: 0"><dc-import name="Scene2Lineup" auto="{{ auto }}" on-touch="{{ touch }}" hint-size="1920px,1080px"></dc-import></div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div class="ss-in" style="position: absolute; left: 0; top: 0"><dc-import name="Scene3Method" auto="{{ auto }}" on-touch="{{ touch }}" hint-size="1920px,1080px"></dc-import></div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div class="ss-in" style="position: absolute; left: 0; top: 0"><dc-import name="Scene4Results" auto="{{ auto }}" on-touch="{{ touch }}" hint-size="1920px,1080px"></dc-import></div></sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div class="ss-in" style="position: absolute; left: 0; top: 0"><dc-import name="Scene5SoWhat" auto="{{ auto }}" on-touch="{{ touch }}" hint-size="1920px,1080px"></dc-import></div></sc-if>
+
+<nav aria-label="Scene navigation" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; box-sizing: border-box; padding: 0 64px 12px; display: flex; align-items: center; gap: 20px">
+<button class="ss-btn" onClick="{{ toggle }}" aria-label="{{ toggleLabel }}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{ auto }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="fill: currentColor"><rect x="4" y="3" width="4" height="14" rx="1"></rect><rect x="12" y="3" width="4" height="14" rx="1"></rect></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="fill: currentColor"><path d="M6 3 L17 10 L6 17 Z"></path></svg></sc-if>
+</button>
+<div style="width: 150px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--fg-2)">
+<sc-if value="{{ auto }}" hint-placeholder-val="{{ true }}"><span class="ss-pulse" style="width: 10px; height: 10px; border-radius: 50%; background: var(--accent)"></span></sc-if>
+<span>{{ modeLabel }}</span>
+</div>
+<div style="flex: 1; display: flex; justify-content: center; gap: 12px">
+<sc-for list="{{ segs }}" as="seg" hint-placeholder-count="5">
+<button class="ss-seg" onClick="{{ seg.go }}" aria-label="{{ seg.aria }}" style="width: 220px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; text-align: left; font: 500 16px var(--font-body)">
+<span style="color: {{ seg.color }}; transition: color var(--t-fast)">{{ seg.label }}</span>
+<span style="display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden">
+<sc-if value="{{ seg.done }}" hint-placeholder-val="{{ false }}"><span style="display: block; height: 100%; background: var(--fg-3)"></span></sc-if>
+<sc-if value="{{ seg.run }}" hint-placeholder-val="{{ false }}"><span class="ss-fill" style="display: block; height: 100%; background: var(--accent); animation-duration: {{ seg.dur }}ms"></span></sc-if>
+<sc-if value="{{ seg.hold }}" hint-placeholder-val="{{ false }}"><span style="display: block; height: 100%; background: var(--accent)"></span></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+<span style="width: 90px; text-align: right; font: 500 18px var(--font-display); color: var(--fg-2)">{{ count }}</span>
+<button class="ss-btn" onClick="{{ prev }}" aria-label="Previous scene" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4 L6 10 L12 16"></path></svg></button>
+<button class="ss-btn" onClick="{{ next }}" aria-label="Next scene" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round"><path d="M8 4 L14 10 L8 16"></path></svg></button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"idleSeconds":{"editor":"int","default":20,"min":5,"max":120,"unit":"s","section":"Auto-play"},"pace":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.1,"section":"Auto-play"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { scene: 0, auto: true };
+  componentDidMount() {
+    this.elapsed = 0;
+    this.lastTouch = 0;
+    this.timer = setInterval(() => this.tick(), 250);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  durs() {
+    const pace = Number(this.props.pace ?? 1) || 1;
+    return [9000, 13000, 13000, 21000, 15000].map((d) => Math.round(d * pace));
+  }
+  tick() {
+    const idle = Number(this.props.idleSeconds ?? 20) * 1000;
+    if (this.state.auto) {
+      this.elapsed += 250;
+      if (this.elapsed >= this.durs()[this.state.scene]) {
+        this.elapsed = 0;
+        this.setState({ scene: (this.state.scene + 1) % 5 });
+      }
+    } else if (Date.now() - this.lastTouch > idle) {
+      this.elapsed = 0;
+      this.setState({ auto: true });
+    }
+  }
+  touch() {
+    this.lastTouch = Date.now();
+    if (this.state.auto) this.setState({ auto: false });
+  }
+  go(i) {
+    this.elapsed = 0;
+    this.lastTouch = Date.now();
+    this.setState({ scene: ((i % 5) + 5) % 5, auto: false });
+  }
+  renderVals() {
+    const { scene, auto } = this.state;
+    const names = ['Splint', 'Lineup', 'Method', 'Results', 'Cost'];
+    const d = this.durs();
+    return {
+      auto, paused: !auto,
+      s0: scene === 0, s1: scene === 1, s2: scene === 2, s3: scene === 3, s4: scene === 4,
+      modeLabel: auto ? 'Auto-play' : 'Paused',
+      toggleLabel: auto ? 'Pause auto-play' : 'Start auto-play',
+      count: '0' + (scene + 1) + ' / 05',
+      segs: names.map((label, i) => ({
+        label, dur: d[i], aria: 'Scene ' + (i + 1) + ', ' + label,
+        done: i < scene, run: i === scene && auto, hold: i === scene && !auto,
+        color: i === scene ? 'var(--fg)' : 'var(--fg-3)',
+        go: () => this.go(i),
+      })),
+      touch: () => this.touch(),
+      next: () => this.go(scene + 1),
+      prev: () => this.go(scene - 1),
+      toggle: () => {
+        if (auto) { this.touch(); } else { this.elapsed = 0; this.setState({ auto: true }); }
+      },
+      onKey: (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); this.go(scene + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); this.go(scene - 1); }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

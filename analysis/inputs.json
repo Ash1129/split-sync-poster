@@ -1,0 +1,25 @@
+{
+  "workbook": "Data/Splint-comparison.xlsx",
+  "sheet": "Measurements",
+  "testers_used": [1, 2, 3],
+  "reference_splint": 6,
+  "splints": {
+    "1": {"short": "Metal", "label": "Metal strap", "name": "Metal splint, white straps", "price_usd": null},
+    "2": {"short": "Ring", "label": "Clear ring", "name": "Clear ring-style splint", "price_usd": null},
+    "3": {"short": "Shell", "label": "White shell", "name": "White shell, blue lining", "price_usd": null},
+    "4": {"short": "Fabric", "label": "Black fabric", "name": "Black fabric splint", "price_usd": null},
+    "5": {"short": "Beige", "label": "Beige perforated", "name": "Beige perforated splint", "price_usd": null},
+    "6": {"short": "Ours", "label": "Split Sync", "name": "Split Sync, 3D printed", "price_usd": null}
+  },
+  "cost": {
+    "filament_usd": 0.13,
+    "labor_min": 5,
+    "wage_usd_per_hr": 21.97,
+    "overhead_usd": 0.50,
+    "commercial_pack_usd": 36.99,
+    "commercial_pack_count": 5,
+    "attended_print_min": 31
+  },
+  "screen": {"comfort_min": 3, "dip_max_deg": 2, "slip_max_mm": 2},
+  "monte_carlo": {"draws": 10000, "seed": 5930, "prior": "jeffreys"}
+}

@@ -1,0 +1,16 @@
+import { type Results, usd } from './data';
+
+// Sources shown behind the info button. Lines with numbers are built from results.json.
+// Add the citations from the paper to this list.
+export const references = (d: Results): string[] => {
+  const c = d.cost.inputs;
+  const t = d.testers;
+  return [
+    `Team measurements: ${d.source.workbook}, ${d.source.sheet} tab, testers ${t[0]} to ${t[t.length - 1]} (${d.n_observations} fittings).`,
+    'Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika. 1934;26(4):404-413.',
+    'Dunn OJ. Multiple comparisons among means. Journal of the American Statistical Association. 1961;56(293):52-64.',
+    'Seabold S, Perktold J. statsmodels: econometric and statistical modeling with Python. Proceedings of the 9th Python in Science Conference. 2010.',
+    'Kibirige H, et al. plotnine: a grammar of graphics for Python (software).',
+    `Commercial price: Oval-8 finger splint ${c.commercial_pack_count}-pack at ${usd(c.commercial_pack_usd, 2)}, or ${usd(d.cost.bought_unit_usd, 2)} each (team price check).`,
+  ];
+};

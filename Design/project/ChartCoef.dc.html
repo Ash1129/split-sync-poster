@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fingertip motion with confidence bars</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 620px; height: 232px; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-body); color: var(--fg)">
+<div style="height: 24px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 17px; font-weight: 600">Fingertip motion, degrees</span>
+<span style="font-size: 15px; color: var(--fg-2)">mean, 95% CI</span>
+</div>
+<div style="display: flex; gap: 10px">
+<div style="width: 130px; display: flex; flex-direction: column; text-align: right; font-size: 16px; line-height: 28px; color: var(--fg-2)">
+<span>Clear ring</span>
+<span>Metal strap</span>
+<span style="color: var(--accent); font-weight: 600">Split Sync</span>
+<span>Beige perforated</span>
+<span>White shell</span>
+<span>Black fabric</span>
+</div>
+<svg role="img" aria-label="Mean fingertip motion with 95 percent confidence bars. Clear ring 0.5, metal strap 0.7 and Split Sync 1.0 degrees overlap. Beige 6.3, white shell 14.0, black fabric 21.7." viewBox="0 0 480 200" width="480" height="200">
+<rect x="44" y="0" width="49" height="172" style="fill: var(--accent-wash)"></rect>
+<path d="M51 0 V172 M138.5 0 V172 M226 0 V172 M313.5 0 V172 M401 0 V172" style="fill: none; stroke: var(--line); stroke-width: 1"></path>
+<path d="M0 172 H480" style="fill: none; stroke: var(--fg-3); stroke-width: 1"></path>
+<g style="fill: none; stroke: var(--gray-hi); stroke-width: 3; stroke-linecap: round">
+<path d="M30 14 H89.5 M30 8 V20 M89.5 8 V20"></path>
+<path d="M38.4 42 H86.9 M38.4 36 V48 M86.9 36 V48"></path>
+<path d="M137.6 98 H186.1 M137.6 92 V104 M186.1 92 V104"></path>
+<path d="M271.7 126 H320.3 M271.7 120 V132 M320.3 120 V132"></path>
+<path d="M405.9 154 H454.4 M405.9 148 V160 M454.4 148 V160"></path>
+</g>
+<path d="M44 70 H93 M44 64 V76 M93 64 V76" style="fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round"></path>
+<g style="fill: var(--gray-hi)">
+<circle cx="59.8" cy="14" r="6"></circle><circle cx="62.7" cy="42" r="6"></circle><circle cx="161.8" cy="98" r="6"></circle><circle cx="296" cy="126" r="6"></circle><circle cx="430.2" cy="154" r="6"></circle>
+</g>
+<circle cx="68.5" cy="70" r="8" style="fill: var(--accent)"></circle>
+<g style="fill: var(--fg-2); font-family: var(--font-body); font-size: 15px; text-anchor: middle">
+<text x="51" y="193">0</text><text x="138.5" y="193">5</text><text x="226" y="193">10</text><text x="313.5" y="193">15</text><text x="401" y="193">20</text>
+</g>
+</svg>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":620,"height":232}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
