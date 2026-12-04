@@ -31,8 +31,8 @@ export default function App() {
   const [info, setInfo] = useState(false);
   const [scale, setScale] = useState(1);
   const reduced = !!useReducedMotion();
-  const [light, setLight] = useState(() => { try { return localStorage.getItem('ss-theme') === 'light'; } catch { return false; } });
-  const toggleTheme = useCallback(() => setLight((v) => { try { localStorage.setItem('ss-theme', v ? 'dark' : 'light'); } catch { /* storage unavailable */ } return !v; }), []);
+  const [light, setLight] = useState(() => { try { return localStorage.getItem('ss-theme-v2') !== 'dark'; } catch { return true; } });
+  const toggleTheme = useCallback(() => setLight((v) => { try { localStorage.setItem('ss-theme-v2', v ? 'dark' : 'light'); } catch { /* storage unavailable */ } return !v; }), []);
   const s = useRef({ elapsed: 0, last: Date.now(), scene: 0, auto: false, info: false });
   s.current.scene = scene; s.current.auto = auto; s.current.info = info;
   const infoBtn = useRef<HTMLButtonElement>(null);

@@ -50,7 +50,7 @@ npm run preview   # serves ./dist at http://localhost:4173
 
 - Arrow keys, Page Up/Down, Home/End, the bottom bar, or a swipe change scenes.
 - After 30 seconds without input the scenes loop on their own. Any input pauses the loop.
-- The sun/moon button (or the T key) switches between the dark and light themes; the choice is remembered.
+- The sun/moon button (or the T key) switches between the light (default) and dark themes; the choice is remembered.
 - The "i" button opens references. Add the paper's citations in `src/references.ts`.
 - Print (Cmd/Ctrl+P, "Save as PDF", no margins) gives one 17 x 11 in landscape page with both figures and the stat tiles.
 - With "reduce motion" turned on in the OS, animations and the inner loops are off and final states are shown.
