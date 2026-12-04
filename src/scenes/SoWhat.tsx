@@ -128,13 +128,19 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
       </div>
 
       <div style={{ position: 'absolute', left: 64, top: 824, width: 1792, height: 100, boxSizing: 'border-box', borderTop: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: 44 }}>
-        <span style={{ padding: '8px 22px', borderRadius: 999, background: 'var(--accent)', color: 'var(--accent-ink)', fontSize: 22, fontWeight: 600 }}>Next</span>
+        <span style={{ padding: '8px 22px', borderRadius: 999, background: 'var(--accent)', color: 'var(--accent-ink)', fontSize: 22, fontWeight: 600 }}>{data.doe ? 'Tested' : 'Next'}</span>
         <span style={{ width: 330, fontSize: 26, lineHeight: 1.25, fontWeight: 500 }}>One factorial experiment, four design factors</span>
-        <div style={factor}><svg aria-hidden width="56" height="56" viewBox="0 0 56 56" style={fi}><rect x="6" y="6" width="44" height="44" rx="12" /><rect x="18" y="18" width="20" height="20" rx="5" style={acc} /></svg>Wall thickness</div>
-        <div style={factor}><svg aria-hidden width="56" height="56" viewBox="0 0 56 56" style={fi}><circle cx="24" cy="26" r="18" /><circle cx="24" cy="26" r="6" style={acc} /><path d="M36 40 q8 10 16 8" /></svg>Material</div>
-        <div style={factor}><svg aria-hidden width="56" height="56" viewBox="0 0 56 56" style={fi}><rect x="10" y="6" width="20" height="44" rx="10" /><path d="M44 8 V48 M38 14 L44 8 L50 14 M38 42 L44 48 L50 42" style={acc} /></svg>Splint length</div>
-        <div style={factor}><svg aria-hidden width="56" height="56" viewBox="0 0 56 56" style={fi}><rect x="12" y="4" width="32" height="48" rx="14" /><path d="M22 20 H34 M22 28 H34 M22 36 H34" style={acc} /></svg>Ventilation area</div>
-        <span style={{ marginLeft: 'auto', fontSize: 20, color: 'var(--fg-3)' }}>Planned. No results yet.</span>
+        {(data.doe?.factors.map((f) => f.label) ?? ['Shell wall', 'Rail width', 'Center band', 'Length']).map((label, i) => (
+          <div key={label} style={factor}>
+            <svg aria-hidden width="56" height="56" viewBox="0 0 56 56" style={fi}>
+              {i === 0 && <><rect x="6" y="6" width="44" height="44" rx="12" /><rect x="18" y="18" width="20" height="20" rx="5" style={acc} /></>}
+              {i === 1 && <><rect x="12" y="4" width="32" height="48" rx="14" /><path d="M16 12 V44 M40 12 V44" style={{ ...acc, strokeWidth: 7 }} /></>}
+              {i === 2 && <><rect x="12" y="4" width="32" height="48" rx="14" /><path d="M14 28 H42" style={{ ...acc, strokeWidth: 9 }} /></>}
+              {i === 3 && <><rect x="10" y="6" width="20" height="44" rx="10" /><path d="M44 8 V48 M38 14 L44 8 L50 14 M38 42 L44 48 L50 42" style={acc} /></>}
+            </svg>{label}
+          </div>
+        ))}
+        <span style={{ marginLeft: 'auto', fontSize: 20, color: 'var(--fg-3)' }}>{data.doe ? 'Results on the next scene.' : 'Planned. No results yet.'}</span>
       </div>
       <p style={{ position: 'absolute', left: 64, top: 932, width: 1792, margin: 0, fontSize: 19, lineHeight: 1.4, color: 'var(--fg-2)' }}>
         <b style={{ color: 'var(--fg)' }}>Method:</b> everyone gets a print; anyone failing the fit screen also gets a store splint. <b style={{ color: 'var(--fg)' }}>Limitations:</b> healthy testers, short wear, thresholds not clinically validated. A fully attended {c.inputs.attended_print_min}-minute print costs {usd(c.attended_print_unit_usd, 2)} per splint.

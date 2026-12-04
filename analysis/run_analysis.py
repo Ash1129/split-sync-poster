@@ -193,6 +193,11 @@ def main() -> None:
         if s["ours"]:
             s["price_usd"] = round(cost["printed_unit_usd"], 2)
 
+    doe_path = ROOT / CFG.get("doe_workbook", "")
+    if CFG.get("doe_workbook") and doe_path.exists():
+        from doe import analyse as analyse_doe  # noqa: E402
+        res["doe"] = analyse_doe(doe_path, CFG.get("doe_sheet", "DOE"))
+
     from figures import make_figures  # noqa: E402
     res["figures"] = make_figures(res, draws, OUT)
 

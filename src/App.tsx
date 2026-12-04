@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import PrintSheet from './PrintSheet';
 import { type Results, type SceneProps, loadResults } from './data';
 import { references } from './references';
+import Doe from './scenes/Doe';
 import Hero from './scenes/Hero';
 import Lineup from './scenes/Lineup';
 import Method from './scenes/Method';
@@ -15,6 +16,7 @@ const SCENES: { name: string; section: string; C: (p: SceneProps) => JSX.Element
   { name: 'Data and method', section: 'Data and method', C: Method, dur: 13000 },
   { name: 'Results', section: 'Results', C: ResultsScene, dur: 21000 },
   { name: 'Discussion', section: 'Discussion', C: SoWhat, dur: 15000 },
+  { name: 'Design experiment', section: 'Design experiment', C: Doe, dur: 17000 },
 ];
 const IDLE_MS = 30000;
 const N = SCENES.length;
@@ -116,7 +118,7 @@ export default function App() {
             <div style={{ flex: 1, display: 'flex', justifyContent: 'center', gap: 12 }}>
               {SCENES.map((sc, i) => (
                 <button key={sc.name} className="ss-seg" onClick={() => go(i)} aria-label={`Scene ${i + 1}, ${sc.name}`} aria-current={i === scene ? 'step' : undefined}
-                  style={{ width: 220, height: 48, padding: 0, border: 0, background: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 10, textAlign: 'left', font: '500 16px var(--font-body)' }}>
+                  style={{ width: 186, height: 48, padding: 0, border: 0, background: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 10, textAlign: 'left', font: '500 16px var(--font-body)' }}>
                   <span style={{ color: i === scene ? 'var(--fg)' : 'var(--fg-3)', transition: 'color var(--t-fast)' }}>{sc.name}</span>
                   <span style={{ display: 'block', height: 6, borderRadius: 3, background: 'var(--line)', overflow: 'hidden' }}>
                     {i < scene && <span style={{ display: 'block', height: '100%', background: 'var(--fg-3)' }} />}

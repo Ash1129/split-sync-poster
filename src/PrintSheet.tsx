@@ -1,5 +1,6 @@
 import { DiagramSipoc, DiagramVoc } from './components/Diagrams';
 import { Splint } from './components/Splint';
+import { doeFindings } from './scenes/Doe';
 import { type Results, asset, fix, meanOf, usd, usdSigned, word } from './data';
 
 /** One landscape page (17 x 11 in) for the Canvas PDF. Hidden on screen, shown by the print stylesheet. */
@@ -122,12 +123,15 @@ export default function PrintSheet({ data }: { data: Results }) {
           <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>Print: {usd(c.printed_unit_usd, 2)} ({usd(c.inputs.filament_usd, 2)} filament, {c.inputs.labor_min} min labor at {usd(c.inputs.wage_usd_per_hr, 2)}/h, {usd(c.inputs.overhead_usd, 2)} assumed overhead). Store: {usd(c.bought_unit_usd, 2)}. A fully attended {c.inputs.attended_print_min}-minute print costs {usd(c.attended_print_unit_usd, 2)}.</span>
           <span style={{ fontSize: 12 }}><b>Limitations:</b> healthy testers, short wear, thresholds not clinically validated.</span>
           <div style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-            <span style={{ fontWeight: 600 }}>Next: factorial experiment, four factors</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><svg width="24" height="24" viewBox="0 0 56 56" style={fi}><rect x="6" y="6" width="44" height="44" rx="12" /><rect x="18" y="18" width="20" height="20" rx="5" style={{ stroke: 'var(--accent)' }} /></svg>Wall thickness</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><svg width="24" height="24" viewBox="0 0 56 56" style={fi}><circle cx="24" cy="26" r="18" /><circle cx="24" cy="26" r="6" style={{ stroke: 'var(--accent)' }} /><path d="M36 40 q8 10 16 8" /></svg>Material</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><svg width="24" height="24" viewBox="0 0 56 56" style={fi}><rect x="10" y="6" width="20" height="44" rx="10" /><path d="M44 8 V48 M38 14 L44 8 L50 14 M38 42 L44 48 L50 42" style={{ stroke: 'var(--accent)' }} /></svg>Splint length</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><svg width="24" height="24" viewBox="0 0 56 56" style={fi}><rect x="12" y="4" width="32" height="48" rx="14" /><path d="M22 20 H34 M22 28 H34 M22 36 H34" style={{ stroke: 'var(--accent)' }} /></svg>Ventilation area</span>
-            <span style={{ fontSize: 12, color: 'var(--fg-3)' }}>Planned. No results yet.</span>
+            {data.doe ? <>
+              <span style={{ fontWeight: 600 }}>Design experiment: {data.doe.settings.length - 1} designs and a center point, {data.doe.n_testers} testers</span>
+              <span style={{ fontSize: 12, color: 'var(--fg-2)' }}>Factors: {data.doe.factors.map((f) => `${f.label.toLowerCase()} (${f.low} or ${f.high} ${f.unit})`).join(', ')}. {data.doe.n_failed} of {data.doe.n_runs} fittings failed.</span>
+              {doeFindings(data.doe).map((t) => <span key={t} style={{ fontSize: 12 }}>{t}</span>)}
+              <span style={{ fontSize: 11, color: 'var(--fg-3)' }}>Effects are for designs that survived. Different testers than the benchmark.</span>
+            </> : <>
+              <span style={{ fontWeight: 600 }}>Next: factorial experiment, four factors</span>
+              <span style={{ fontSize: 12, color: 'var(--fg-3)' }}>Planned. No results yet.</span>
+            </>}
           </div>
         </section>
       </div>

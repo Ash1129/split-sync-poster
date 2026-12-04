@@ -1,6 +1,8 @@
 {
   "workbook": "Data/Splint-comparison.xlsx",
   "sheet": "Measurements",
+  "doe_workbook": "Data/DOE testing results.xlsx",
+  "doe_sheet": "DOE",
   "testers_used": [1, 2, 3],
   "reference_splint": 6,
   "splints": {

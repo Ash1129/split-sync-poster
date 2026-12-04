@@ -1041,6 +1041,1028 @@
    }
   }
  },
+ "doe": {
+  "source": {
+   "workbook": "Data/DOE testing results.xlsx",
+   "sheet": "DOE"
+  },
+  "design": "2^4 full factorial plus a center point, 4 testers as blocks",
+  "n_runs": 68,
+  "n_failed": 17,
+  "n_completed": 51,
+  "n_testers": 4,
+  "factors": [
+   {
+    "key": "wall",
+    "label": "Shell wall",
+    "unit": "mm",
+    "low": 1.5,
+    "high": 2.5,
+    "center": 2.0
+   },
+   {
+    "key": "rail",
+    "label": "Rail width",
+    "unit": "mm",
+    "low": 2.0,
+    "high": 5.5,
+    "center": 3.75
+   },
+   {
+    "key": "band",
+    "label": "Center band",
+    "unit": "mm",
+    "low": 4.0,
+    "high": 10.0,
+    "center": 7.0
+   },
+   {
+    "key": "length",
+    "label": "Length",
+    "unit": "mm",
+    "low": 25.0,
+    "high": 35.0,
+    "center": 30.0
+   }
+  ],
+  "effects": {
+   "dip": {
+    "label": "DIP motion",
+    "unit": "deg",
+    "better": "lower",
+    "n": 51,
+    "df_resid": 43,
+    "factors": [
+     {
+      "factor": "wall",
+      "effect": 0.3343829901061728,
+      "ci_low": -5.623711591405906,
+      "ci_high": 6.292477571618251,
+      "p": 0.9104132365961823,
+      "p_bonferroni": 1.0
+     },
+     {
+      "factor": "rail",
+      "effect": -14.120032592222268,
+      "ci_low": -20.647144483301943,
+      "ci_high": -7.592920701142592,
+      "p": 7.902306648014071e-05,
+      "p_bonferroni": 0.00031609226592056283
+     },
+     {
+      "factor": "band",
+      "effect": -1.7844735042091084,
+      "ci_low": -7.720918352916926,
+      "ci_high": 4.151971344498709,
+      "p": 0.5475622414848972,
+      "p_bonferroni": 1.0
+     },
+     {
+      "factor": "length",
+      "effect": -1.048082224609091,
+      "ci_low": -6.90811213581418,
+      "ci_high": 4.811947686595998,
+      "p": 0.7200964968831114,
+      "p_bonferroni": 1.0
+     }
+    ]
+   },
+   "slip": {
+    "label": "Slippage",
+    "unit": "mm",
+    "better": "lower",
+    "n": 51,
+    "df_resid": 43,
+    "factors": [
+     {
+      "factor": "wall",
+      "effect": -1.0146813468889817,
+      "ci_low": -2.335907457959843,
+      "ci_high": 0.3065447641818797,
+      "p": 0.12876190413123093,
+      "p_bonferroni": 0.5150476165249237
+     },
+     {
+      "factor": "rail",
+      "effect": -1.0987472528168736,
+      "ci_low": -2.546154732237414,
+      "ci_high": 0.3486602266036667,
+      "p": 0.1331187826198558,
+      "p_bonferroni": 0.5324751304794232
+     },
+     {
+      "factor": "band",
+      "effect": -2.0899025950970795,
+      "ci_low": -3.4063278101956858,
+      "ci_high": -0.7734773799984733,
+      "p": 0.0025712087671098506,
+      "p_bonferroni": 0.010284835068439403
+     },
+     {
+      "factor": "length",
+      "effect": 0.8748952190080621,
+      "ci_low": -0.42458474466440266,
+      "ci_high": 2.174375182680527,
+      "p": 0.18161965155268106,
+      "p_bonferroni": 0.7264786062107242
+     }
+    ]
+   },
+   "comfort": {
+    "label": "Comfort",
+    "unit": "1 to 5",
+    "better": "higher",
+    "n": 51,
+    "df_resid": 43,
+    "factors": [
+     {
+      "factor": "wall",
+      "effect": -0.36598902854467663,
+      "ci_low": -0.884948281577622,
+      "ci_high": 0.1529702244882687,
+      "p": 0.16216893200325067,
+      "p_bonferroni": 0.6486757280130027
+     },
+     {
+      "factor": "rail",
+      "effect": -0.21581626415237015,
+      "ci_low": -0.7843378049093672,
+      "ci_high": 0.35270527660462697,
+      "p": 0.44812251774040773,
+      "p_bonferroni": 1.0
+     },
+     {
+      "factor": "band",
+      "effect": -0.2932705929481351,
+      "ci_low": -0.8103441207696469,
+      "ci_high": 0.2238029348733767,
+      "p": 0.2590281089629007,
+      "p_bonferroni": 1.0
+     },
+     {
+      "factor": "length",
+      "effect": 0.0946275952833241,
+      "ci_low": -0.4157900732958675,
+      "ci_high": 0.6050452638625157,
+      "p": 0.710331157936538,
+      "p_bonferroni": 1.0
+     }
+    ]
+   },
+   "mass": {
+    "label": "Mass",
+    "unit": "g",
+    "better": "lower",
+    "n": 17,
+    "df_resid": 12,
+    "factors": [
+     {
+      "factor": "wall",
+      "effect": 0.44512499999999966,
+      "ci_low": 0.3520031535133278,
+      "ci_high": 0.5382468464866715,
+      "p": 2.304537044987772e-07,
+      "p_bonferroni": 9.218148179951088e-07
+     },
+     {
+      "factor": "rail",
+      "effect": 0.5031250000000003,
+      "ci_low": 0.4100031535133283,
+      "ci_high": 0.5962468464866723,
+      "p": 5.98748586147109e-08,
+      "p_bonferroni": 2.394994344588436e-07
+     },
+     {
+      "factor": "band",
+      "effect": 0.2353749999999999,
+      "ci_low": 0.14225315351332793,
+      "ci_high": 0.3284968464866719,
+      "p": 0.00013469751726172014,
+      "p_bonferroni": 0.0005387900690468806
+     },
+     {
+      "factor": "length",
+      "effect": 0.1516249999999998,
+      "ci_low": 0.05850315351332784,
+      "ci_high": 0.24474684648667172,
+      "p": 0.0040140500892185925,
+      "p_bonferroni": 0.01605620035687437
+     }
+    ]
+   }
+  },
+  "failure": [
+   {
+    "factor": "wall",
+    "low": {
+     "failed": 12,
+     "n": 32,
+     "rate": 0.375,
+     "cp_low": 0.21100031642399283,
+     "cp_high": 0.5630775449030734
+    },
+    "high": {
+     "failed": 5,
+     "n": 32,
+     "rate": 0.15625,
+     "cp_low": 0.05275056440213407,
+     "cp_high": 0.3278787656820417
+    },
+    "fisher_p": 0.0878655114196654,
+    "rate_diff": -0.21875
+   },
+   {
+    "factor": "rail",
+    "low": {
+     "failed": 17,
+     "n": 32,
+     "rate": 0.53125,
+     "cp_low": 0.3474368092863928,
+     "cp_high": 0.7090601770939847
+    },
+    "high": {
+     "failed": 0,
+     "n": 32,
+     "rate": 0.0,
+     "cp_low": 0.0,
+     "cp_high": 0.10888116067935288
+    },
+    "fisher_p": 8.202623634133882e-07,
+    "rate_diff": -0.53125
+   },
+   {
+    "factor": "band",
+    "low": {
+     "failed": 12,
+     "n": 32,
+     "rate": 0.375,
+     "cp_low": 0.21100031642399283,
+     "cp_high": 0.5630775449030734
+    },
+    "high": {
+     "failed": 5,
+     "n": 32,
+     "rate": 0.15625,
+     "cp_low": 0.05275056440213407,
+     "cp_high": 0.3278787656820417
+    },
+    "fisher_p": 0.0878655114196654,
+    "rate_diff": -0.21875
+   },
+   {
+    "factor": "length",
+    "low": {
+     "failed": 6,
+     "n": 32,
+     "rate": 0.1875,
+     "cp_low": 0.07207616545849763,
+     "cp_high": 0.3643923098640901
+    },
+    "high": {
+     "failed": 11,
+     "n": 32,
+     "rate": 0.34375,
+     "cp_low": 0.18571909171656614,
+     "cp_high": 0.5319310362802687
+    },
+    "fisher_p": 0.2573935375800509,
+    "rate_diff": 0.15625
+   }
+  ],
+  "settings": [
+   {
+    "setting": "1",
+    "wall": 1.5,
+    "rail": 2.0,
+    "band": 4.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 4,
+    "mass_g": 0.45,
+    "dip": null,
+    "slip": null,
+    "comfort": null,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 2,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 3,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "2",
+    "wall": 2.5,
+    "rail": 2.0,
+    "band": 4.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 2,
+    "mass_g": 0.764,
+    "dip": 15.0,
+    "slip": 0.0,
+    "comfort": 4.0,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "3",
+    "wall": 1.5,
+    "rail": 5.5,
+    "band": 4.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 0.84,
+    "dip": 15.0,
+    "slip": 3.25,
+    "comfort": 4.0,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 1.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 2.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 10.0,
+      "comfort": 4.0
+     }
+    ]
+   },
+   {
+    "setting": "4",
+    "wall": 2.5,
+    "rail": 5.5,
+    "band": 4.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.266,
+    "dip": 23.75,
+    "slip": 3.0,
+    "comfort": 3.5,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 1.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 30.0,
+      "slip": 2.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 35.0,
+      "slip": 6.0,
+      "comfort": 3.0
+     }
+    ]
+   },
+   {
+    "setting": "5",
+    "wall": 1.5,
+    "rail": 2.0,
+    "band": 10.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 0.68,
+    "dip": 23.75,
+    "slip": 3.25,
+    "comfort": 3.5,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 35.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 40.0,
+      "slip": 10.0,
+      "comfort": 3.0
+     }
+    ]
+   },
+   {
+    "setting": "6",
+    "wall": 2.5,
+    "rail": 2.0,
+    "band": 10.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.104,
+    "dip": 31.25,
+    "slip": 0.25,
+    "comfort": 3.25,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 0.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 40.0,
+      "slip": 1.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 0.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 40.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     }
+    ]
+   },
+   {
+    "setting": "7",
+    "wall": 1.5,
+    "rail": 5.5,
+    "band": 10.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 0.988,
+    "dip": 18.75,
+    "slip": 0.75,
+    "comfort": 3.5,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 2.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 30.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 15.0,
+      "slip": 0.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 1.0,
+      "comfort": 4.0
+     }
+    ]
+   },
+   {
+    "setting": "8",
+    "wall": 2.5,
+    "rail": 5.5,
+    "band": 10.0,
+    "length": 25.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.508,
+    "dip": 8.0,
+    "slip": 0.5,
+    "comfort": 3.0,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 2.0,
+      "slip": 0.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 15.0,
+      "slip": 2.0,
+      "comfort": 3.0
+     }
+    ]
+   },
+   {
+    "setting": "9",
+    "wall": 1.5,
+    "rail": 2.0,
+    "band": 4.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 4,
+    "mass_g": 0.487,
+    "dip": null,
+    "slip": null,
+    "comfort": null,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 2,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 3,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "10",
+    "wall": 2.5,
+    "rail": 2.0,
+    "band": 4.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 2,
+    "mass_g": 0.838,
+    "dip": 27.5,
+    "slip": 5.0,
+    "comfort": 4.0,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 30.0,
+      "slip": 5.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 5.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 3,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "11",
+    "wall": 1.5,
+    "rail": 5.5,
+    "band": 4.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.062,
+    "dip": 16.25,
+    "slip": 4.0,
+    "comfort": 4.25,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 5.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 40.0,
+      "slip": 1.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 10.0,
+      "comfort": 4.0
+     }
+    ]
+   },
+   {
+    "setting": "12",
+    "wall": 2.5,
+    "rail": 5.5,
+    "band": 4.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.558,
+    "dip": 10.0,
+    "slip": 2.75,
+    "comfort": 3.0,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 2.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 1.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 5.0,
+      "comfort": 1.0
+     }
+    ]
+   },
+   {
+    "setting": "13",
+    "wall": 1.5,
+    "rail": 2.0,
+    "band": 10.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 4,
+    "mass_g": 0.712,
+    "dip": null,
+    "slip": null,
+    "comfort": null,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 2,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 3,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "14",
+    "wall": 2.5,
+    "rail": 2.0,
+    "band": 10.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 1,
+    "mass_g": 1.159,
+    "dip": 33.333333333333336,
+    "slip": 2.0,
+    "comfort": 4.333333333333333,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 25.0,
+      "slip": 1.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 35.0,
+      "slip": 2.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 40.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 4,
+      "failed": true,
+      "dip": null,
+      "slip": null,
+      "comfort": null
+     }
+    ]
+   },
+   {
+    "setting": "15",
+    "wall": 1.5,
+    "rail": 5.5,
+    "band": 10.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.207,
+    "dip": 10.5,
+    "slip": 1.25,
+    "comfort": 3.25,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 2.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 15.0,
+      "slip": 0.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 0.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 2.0,
+      "comfort": 1.0
+     }
+    ]
+   },
+   {
+    "setting": "16",
+    "wall": 2.5,
+    "rail": 5.5,
+    "band": 10.0,
+    "length": 35.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.79,
+    "dip": 10.5,
+    "slip": 0.75,
+    "comfort": 3.5,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 2.0,
+      "slip": 3.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 0.0,
+      "comfort": 3.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 10.0,
+      "slip": 0.0,
+      "comfort": 2.0
+     }
+    ]
+   },
+   {
+    "setting": "C",
+    "wall": 2.0,
+    "rail": 3.75,
+    "band": 7.0,
+    "length": 30.0,
+    "n": 4,
+    "failed": 0,
+    "mass_g": 1.135,
+    "dip": 16.25,
+    "slip": 1.5,
+    "comfort": 3.25,
+    "runs": [
+     {
+      "tester": 1,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 0.0,
+      "comfort": 4.0
+     },
+     {
+      "tester": 2,
+      "failed": false,
+      "dip": 5.0,
+      "slip": 1.0,
+      "comfort": 5.0
+     },
+     {
+      "tester": 3,
+      "failed": false,
+      "dip": 20.0,
+      "slip": 4.0,
+      "comfort": 2.0
+     },
+     {
+      "tester": 4,
+      "failed": false,
+      "dip": 35.0,
+      "slip": 1.0,
+      "comfort": 2.0
+     }
+    ]
+   }
+  ]
+ },
  "figures": {
   "fig1": {
    "dark": "fig1_coef_dark.svg",

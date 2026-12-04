@@ -18,12 +18,28 @@ export interface Cost {
   per100: { buy_usd: number; print_expected_usd: number; saving_usd: number; saving_pct: number; saving_at_cp_low_usd: number; saving_at_cp_high_usd: number };
   monte_carlo: { draws: number; mean_usd: number; median_usd: number; ci_low_usd: number; ci_high_usd: number; prob_saving_positive: number; pass_rate_distribution: string };
 }
+export type DoeOutcome = 'dip' | 'slip' | 'comfort' | 'mass';
+export interface DoeEffect { factor: string; effect: number; ci_low: number; ci_high: number; p: number; p_bonferroni: number }
+export interface DoeLevel { failed: number; n: number; rate: number; cp_low: number; cp_high: number }
+export interface DoeSetting {
+  setting: string; n: number; failed: number; mass_g: number | null; dip: number | null; slip: number | null; comfort: number | null;
+  runs: { tester: number; failed: boolean; dip: number | null; slip: number | null; comfort: number | null }[];
+  [factor: string]: unknown;
+}
+export interface Doe {
+  source: { workbook: string; sheet: string }; design: string;
+  n_runs: number; n_failed: number; n_completed: number; n_testers: number;
+  factors: { key: string; label: string; unit: string; low: number; high: number; center: number }[];
+  effects: Record<DoeOutcome, { label: string; unit: string; better: 'lower' | 'higher'; n: number; factors: DoeEffect[] }>;
+  failure: { factor: string; low: DoeLevel; high: DoeLevel; fisher_p: number; rate_diff: number }[];
+  settings: DoeSetting[];
+}
 export interface Mark { x: number; y: number }
 export interface Results {
   n_observations: number; testers: number[]; reference_splint: number; n_comparisons: number;
   source: { workbook: string; sheet: string };
   splints: SplintInfo[]; observations: Observation[];
-  outcomes: Record<OutcomeKey, Outcome>; cost: Cost;
+  outcomes: Record<OutcomeKey, Outcome>; cost: Cost; doe?: Doe;
   figures: {
     fig1: { dark: string; light: string; aspect: number; marks: Record<'dip' | 'slip', Record<string, Mark>> };
     fig2: { dark: string; light: string; aspect: number };
