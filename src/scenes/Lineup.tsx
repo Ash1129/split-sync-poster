@@ -4,7 +4,7 @@ import { CountUp } from '../components/CountUp';
 import { Splint } from '../components/Splint';
 import { type SceneProps, fix, meanOf, usd } from '../data';
 
-export default function Lineup({ data, auto, reduced, onTouch }: SceneProps) {
+export default function Lineup({ data, auto, reduced, light, onTouch }: SceneProps) {
   const [active, setActive] = useState(5);
   const hold = useRef(0);
   const rest = useRef(0);
@@ -46,7 +46,7 @@ export default function Lineup({ data, auto, reduced, onTouch }: SceneProps) {
                 <motion.span style={{ display: 'block', transformOrigin: '50% 100%' }} animate={{ y: on ? -44 : 0, scale: on ? 1.06 : 1 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }}>
                   <Splint kind={s.id} size={220} decorative />
                 </motion.span>
-                <motion.span aria-hidden style={{ display: 'block', height: 8, marginTop: -4, borderRadius: '50%', background: '#000', opacity: 0.7 }} animate={{ width: on ? 90 : 150 }} transition={{ duration: 0.4 }} />
+                <motion.span aria-hidden style={{ display: 'block', height: 8, marginTop: -4, borderRadius: '50%', background: '#000', opacity: light ? 0.16 : 0.7 }} animate={{ width: on ? 90 : 150 }} transition={{ duration: 0.4 }} />
               </span>
               <span style={{ marginTop: 30, fontSize: 22, fontWeight: 500, color: on ? (s.ours ? 'var(--accent)' : 'var(--fg)') : 'var(--fg-3)', transition: 'color var(--t-fast)' }}>{s.label}</span>
             </button>

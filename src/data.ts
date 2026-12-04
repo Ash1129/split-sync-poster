@@ -67,4 +67,11 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 export const word = (n: number) => WORDS[n] ?? String(n);
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export interface SceneProps { data: Results; auto: boolean; reduced: boolean; onTouch: () => void }
+export interface SceneProps { data: Results; auto: boolean; reduced: boolean; light: boolean; onTouch: () => void }
+
+export const TEAM = [
+  { name: 'Abdullah Saleh Alnamlah', netid: 'asa293' },
+  { name: 'Ashwin Prajeeth', netid: 'ap2538' },
+  { name: 'Daoming Zhang', netid: 'dz395' },
+  { name: 'Spencer Witt', netid: 'smw374' },
+];

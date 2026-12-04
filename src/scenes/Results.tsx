@@ -62,7 +62,7 @@ export function StatTiles({ data, reduced }: { data: Data; reduced: boolean }) {
   );
 }
 
-export default function Results({ data, auto, reduced, onTouch }: SceneProps) {
+export default function Results({ data, auto, reduced, light, onTouch }: SceneProps) {
   const ours = data.splints.findIndex((s) => s.ours);
   const [sel, setSel] = useState(ours);
   const [loaded, setLoaded] = useState(reduced);
@@ -186,11 +186,11 @@ export default function Results({ data, auto, reduced, onTouch }: SceneProps) {
 
         <div style={{ flex: 1, boxSizing: 'border-box', padding: '16px 20px', borderRadius: 'var(--r-m)', background: 'var(--bg-2)', border: '1px solid var(--line)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ position: 'relative', width: FW, height: FH }}>
-            <img src={asset(f1.dark)} width={FW} height={FH} style={{ display: 'block' }} alt={`Figure 1. Coefficient plot of each commercial splint versus Split Sync for DIP angle change in degrees and slippage in millimetres, with 95 percent confidence intervals and a zero line. DIP: F(${A.splint.df_num},${A.df_resid}) = ${A.splint.F.toFixed(1)}.`} />
+            <img src={asset(light ? f1.light : f1.dark)} width={FW} height={FH} style={{ display: 'block' }} alt={`Figure 1. Coefficient plot of each commercial splint versus Split Sync for DIP angle change in degrees and slippage in millimetres, with 95 percent confidence intervals and a zero line. DIP: F(${A.splint.df_num},${A.df_resid}) = ${A.splint.F.toFixed(1)}.`} />
             {(['dip', 'slip'] as const).map((o) => {
               const m = f1.marks[o][String(cur.id)];
               return <motion.span key={o} aria-hidden initial={false} animate={{ left: m.x * FW - 15, top: m.y * FH - 15 }} transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 20 }}
-                style={{ position: 'absolute', width: 30, height: 30, boxSizing: 'border-box', borderRadius: '50%', border: `3px solid ${cur.ours ? 'var(--accent-soft)' : 'var(--fg)'}`, boxShadow: `0 0 0 6px ${cur.ours ? 'var(--accent-wash)' : 'rgba(244,246,248,.14)'}` }} />;
+                style={{ position: 'absolute', width: 30, height: 30, boxSizing: 'border-box', borderRadius: '50%', border: `3px solid ${cur.ours ? 'var(--accent-soft)' : 'var(--fg)'}`, boxShadow: `0 0 0 6px ${cur.ours ? 'var(--accent-wash)' : 'color-mix(in srgb, var(--fg) 14%, transparent)'}` }} />;
             })}
           </div>
           <div aria-live="polite" style={{ width: '100%', fontSize: 16, lineHeight: 1.35, color: 'var(--fg-2)', textAlign: 'center' }}>

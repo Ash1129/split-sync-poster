@@ -1,7 +1,7 @@
 import { DiagramSipoc, DiagramVoc } from './components/Diagrams';
 import { Splint } from './components/Splint';
 import { doeFindings } from './scenes/Doe';
-import { type Results, asset, fix, meanOf, usd, usdSigned, word } from './data';
+import { type Results, TEAM, asset, fix, meanOf, usd, usdSigned, word } from './data';
 
 /** One landscape page (17 x 11 in) for the Canvas PDF. Hidden on screen, shown by the print stylesheet. */
 export default function PrintSheet({ data }: { data: Results }) {
@@ -33,7 +33,7 @@ export default function PrintSheet({ data }: { data: Results }) {
           <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 60, lineHeight: 1, letterSpacing: '-.03em' }}>Split Sync</h1>
           <p style={{ margin: 0, fontSize: 22, fontWeight: 500 }}>A <b style={n}>{usd(c.printed_unit_usd, 2)}</b> printed splint held the finger as still as the best store-bought one.</p>
         </div>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.4, textAlign: 'right', color: 'var(--fg-2)' }}>Abdullah Alnamlah, Ashwin Prajeeth,<br />Daoming Zhang, Spenser Witt. Cornell.</p>
+        <p style={{ margin: 0, flex: 'none', fontSize: 12.5, lineHeight: 1.35, textAlign: 'right', color: 'var(--fg-2)' }}>{TEAM.slice(0, 2).map((m) => `${m.name} (${m.netid})`).join(', ')},<br />{TEAM.slice(2).map((m) => `${m.name} (${m.netid})`).join(', ')}<br />Cornell</p>
       </header>
 
       <div style={{ height: 852, display: 'flex', gap: 18 }}>

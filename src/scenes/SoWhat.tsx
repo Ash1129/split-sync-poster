@@ -23,7 +23,7 @@ function Dial({ id, label, text, frac, cool, min, max, step, value, onChange }: 
   );
 }
 
-export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
+export default function SoWhat({ data, auto, reduced, light, onTouch }: SceneProps) {
   const c = data.cost;
   const base = { pass: c.pass.rate * 100, labor: c.inputs.labor_min, wage: c.inputs.wage_usd_per_hr, price: c.bought_unit_usd };
   const [v, setV] = useState(base);
@@ -140,7 +140,7 @@ export default function SoWhat({ data, auto, reduced, onTouch }: SceneProps) {
             <span style={{ position: 'absolute', left: 0, top: 90, fontSize: 17, color: 'var(--fg-3)' }}>Band: 95% interval on the measured pass rate</span>
           </div>
           <div style={{ boxSizing: 'border-box', padding: '10px 12px 6px', borderRadius: 'var(--r-m)', background: 'var(--bg-2)', border: '1px solid var(--line)' }}>
-            <img src={asset(f2.dark)} width={FW} height={FH} style={{ display: 'block' }} alt={`Figure 2. Histogram of simulated savings per 100 patients in US dollars from ${c.monte_carlo.draws} draws over the pass rate. Break-even is marked at zero. The 95 percent interval runs from ${Math.round(c.monte_carlo.ci_low_usd)} to ${Math.round(c.monte_carlo.ci_high_usd)} dollars.`} />
+            <img src={asset(light ? f2.light : f2.dark)} width={FW} height={FH} style={{ display: 'block' }} alt={`Figure 2. Histogram of simulated savings per 100 patients in US dollars from ${c.monte_carlo.draws} draws over the pass rate. Break-even is marked at zero. The 95 percent interval runs from ${Math.round(c.monte_carlo.ci_low_usd)} to ${Math.round(c.monte_carlo.ci_high_usd)} dollars.`} />
           </div>
         </div>
       </div>

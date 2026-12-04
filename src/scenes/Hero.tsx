@@ -1,4 +1,4 @@
-import { type SceneProps, usd } from '../data';
+import { type SceneProps, TEAM, usd } from '../data';
 
 const skin = { fill: 'var(--skin)', stroke: 'var(--skin-edge)', strokeWidth: 3 } as const;
 const curl = (ox: number, oy: number, delay: number) => ({ transformOrigin: `${ox}px ${oy}px`, animationDelay: `${delay}s` });
@@ -42,8 +42,8 @@ export default function Hero({ data }: SceneProps) {
         </p>
       </div>
 
-      <div style={{ position: 'absolute', left: 112, top: 930, display: 'flex', gap: 28, fontSize: 22, color: 'var(--fg-2)' }}>
-        <span>Abdullah Alnamlah</span><span>Ashwin Prajeeth</span><span>Daoming Zhang</span><span>Spenser Witt</span><span style={{ color: 'var(--fg)' }}>Cornell</span>
+      <div style={{ position: 'absolute', left: 112, top: 900, width: 880, display: 'flex', flexWrap: 'wrap', gap: '8px 32px', fontSize: 22, color: 'var(--fg-2)' }}>
+        {TEAM.map((m) => <span key={m.netid}>{m.name} <span style={{ color: 'var(--fg-3)' }}>{m.netid}</span></span>)}<span style={{ color: 'var(--fg)' }}>Cornell</span>
       </div>
     </div>
   );
