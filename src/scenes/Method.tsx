@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DiagramSipoc, DiagramVoc } from '../components/Diagrams';
+import { DiagramFaultTree, DiagramSipoc, DiagramVoc } from '../components/Diagrams';
 import { Splint } from '../components/Splint';
 import { type SceneProps, cap, word } from '../data';
 
@@ -7,7 +7,14 @@ const person = <svg aria-hidden width="28" height="28" viewBox="0 0 28 28" style
 const ico = { fill: 'none', stroke: 'var(--fg)', strokeWidth: 6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const acc = { stroke: 'var(--accent)' };
 
-export default function Method({ data, reduced }: SceneProps) {
+export default function Method({ data, auto, reduced, onTouch }: SceneProps) {
+  const [lower, setLower] = useState<'sipoc' | 'fault'>('sipoc');
+  useEffect(() => {
+    if (reduced || !auto) return;
+    const t = setInterval(() => setLower((v) => (v === 'sipoc' ? 'fault' : 'sipoc')), 6000);
+    return () => clearInterval(t);
+  }, [reduced, auto]);
+  const lvl = (k: string) => { const f = data.doe?.factors.find((x) => x.key === k); return f ? `${f.low} ${f.unit}` : undefined; };
   const total = data.n_observations;
   const [step, setStep] = useState(reduced ? total : 0);
   useEffect(() => {
@@ -76,8 +83,12 @@ export default function Method({ data, reduced }: SceneProps) {
             <div style={{ width: 696, height: 331, alignSelf: 'center' }}><DiagramVoc still={reduced} /></div>
           </div>
           <div style={card}>
-            <span style={{ height: 24, fontSize: 18, fontWeight: 600, color: 'var(--fg-2)' }}>SIPOC</span>
-            <div style={{ width: 696, height: 331, alignSelf: 'center' }}><DiagramSipoc still={reduced} /></div>
+            <div role="group" aria-label="Lower diagram" style={{ height: 24, display: 'flex', alignItems: 'center', gap: 18 }}>
+              {([['sipoc', 'SIPOC'], ['fault', 'Fault tree']] as const).map(([k, label]) => (
+                <button key={k} aria-pressed={lower === k} onClick={() => { onTouch(); setLower(k); }} style={{ padding: '0 0 2px', border: 0, borderBottom: `2px solid ${lower === k ? 'var(--accent)' : 'transparent'}`, background: 'none', cursor: 'pointer', font: '600 18px var(--font-body)', color: lower === k ? 'var(--fg)' : 'var(--fg-3)' }}>{label}</button>
+              ))}
+            </div>
+            <div style={{ width: 696, height: 331, alignSelf: 'center' }}>{lower === 'sipoc' ? <DiagramSipoc key="s" still={reduced} /> : <DiagramFaultTree key="f" still={reduced} rail={lvl('rail')} band={lvl('band')} />}</div>
           </div>
         </div>
       </div>

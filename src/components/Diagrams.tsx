@@ -105,3 +105,46 @@ export function DiagramSipoc({ still = false }: { still?: boolean }) {
     </svg>
   );
 }
+
+/** Fault tree for the splint: one top event, five basic events, two OR gates and one AND gate. */
+export function DiagramFaultTree({ still = false, rail = '2 mm', band = '4 mm' }: { still?: boolean; rail?: string; band?: string }) {
+  const ln = { fill: 'none', stroke: 'var(--fg-3)', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+  const gate = { fill: 'var(--bg-3)', stroke: 'var(--fg-2)', strokeWidth: 2, strokeLinejoin: 'round' } as const;
+  const or = (cx: number, top: number) => `M${cx - 20} ${top + 42} V${top + 22} Q${cx - 20} ${top + 7} ${cx} ${top} Q${cx + 20} ${top + 7} ${cx + 20} ${top + 22} V${top + 42} Q${cx} ${top + 34} ${cx - 20} ${top + 42} Z`;
+  const and = (cx: number, top: number) => `M${cx - 20} ${top + 42} V${top + 20} A20 20 0 0 1 ${cx + 20} ${top + 20} V${top + 42} Z`;
+  const gateText = { ...text, fontSize: 12, fontWeight: 600, fill: 'var(--fg-2)' } as const;
+  const basics: [number, number, number, string, string, boolean][] = [
+    [1, 115, 276, 'Rail too thin', rail, true], [2, 225, 276, 'Brittle print', 'material or defect', true],
+    [3, 365, 276, 'Loose fit', 'mis-measured', false], [4, 475, 276, 'Narrow band', band, true],
+    [5, 690, 158, 'Not worn', 'uncomfortable', false],
+  ];
+  return (
+    <svg role="img" aria-label={`Fault tree. Top event: finger not immobilized. An OR gate joins three causes: the splint breaks, the splint slips off, or the splint is not worn because it is uncomfortable. The splint breaks if the rail is too thin, ${rail}, or the print is brittle. The splint slips off if the fit is loose and the center band is narrow, ${band}.`} viewBox="0 0 800 380" width="100%" height="100%" style={{ display: 'block' }}>
+      <motion.g {...rise(0, still)}>
+        <rect x={270.5} y={4.5} width={260} height={46} rx={8} fill="var(--accent-wash)" stroke="var(--accent)" />
+        <text x={400} y={33} textAnchor="middle" style={{ ...text, fontSize: 16, fontWeight: 600 }}>Finger not immobilized</text>
+      </motion.g>
+      <motion.path d="M400 51 V62" {...ln} {...draw(0.3, still, 0.2)} />
+      <motion.g {...rise(0.4, still)}><path d={or(400, 62)} {...gate} /><text x={400} y={93} textAnchor="middle" style={gateText}>OR</text></motion.g>
+      <motion.path d="M400 100 V116 M170 116 H690 M170 116 V132 M420 116 V132 M690 116 V138" {...ln} {...draw(0.7, still, 0.5)} />
+      {[[170, 'Splint breaks'], [420, 'Splint slips off']].map(([cx, label], i) => (
+        <motion.g key={label} {...rise(1.1 + i * 0.15, still)}>
+          <Node x={(cx as number) - 85} y={132} w={170} h={44}><text x={cx} y={160} textAnchor="middle" style={{ ...text, fontSize: 15, fontWeight: 600 }}>{label}</text></Node>
+        </motion.g>
+      ))}
+      <motion.path d="M170 177 V188 M420 177 V188" {...ln} {...draw(1.4, still, 0.2)} />
+      <motion.g {...rise(1.5, still)}><path d={or(170, 188)} {...gate} /><text x={170} y={219} textAnchor="middle" style={gateText}>OR</text></motion.g>
+      <motion.g {...rise(1.6, still)}><path d={and(420, 188)} {...gate} /><text x={420} y={219} textAnchor="middle" style={gateText}>AND</text></motion.g>
+      <motion.path d="M170 226 V242 M115 242 H225 M115 242 V256 M225 242 V256 M420 230 V242 M365 242 H475 M365 242 V256 M475 242 V256" {...ln} {...draw(1.8, still, 0.5)} />
+      {basics.map(([n, cx, cy, a, b, hot], i) => (
+        <motion.g key={n} {...rise(n === 5 ? 1.3 : 2.2 + i * 0.12, still)}>
+          <circle cx={cx} cy={cy} r={20} fill="var(--bg-3)" stroke={hot ? 'var(--accent)' : 'var(--fg-3)'} strokeWidth={2} />
+          <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 17, fill: hot ? 'var(--accent)' : 'var(--fg-2)' }}>{n}</text>
+          <text x={cx} y={cy + 40} textAnchor="middle" style={{ ...text, fontSize: 14, fontWeight: 600 }}>{a}</text>
+          <text x={cx} y={cy + 58} textAnchor="middle" style={{ ...text, fontSize: 13, fill: 'var(--fg-2)' }}>{b}</text>
+        </motion.g>
+      ))}
+      <motion.text x={560} y={318} style={{ ...text, fontSize: 13, fill: 'var(--accent)' }} {...rise(2.9, still)}>Orange: seen in our design experiment</motion.text>
+    </svg>
+  );
+}
